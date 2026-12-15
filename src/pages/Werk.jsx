@@ -1,24 +1,86 @@
-import PageLayout, { usePageText } from '../components/PageLayout.jsx';
+import Seo from '../components/Seo.jsx';
+import { LogoStack } from '../components/Visuals.jsx';
+import { BlockStyles, BlockHero, StandardClosing, closingCopy, useReveal } from '../components/Blocks.jsx';
 import { PAGES, WORK } from '../content/pages.js';
+import { LOGOS, logoFor } from '../content/logos.js';
 import { canonicalUrl } from '../seo/site.js';
-import { orgRef } from '../utils/seoSchemas.js';
-import asnMark from '../assets/asn-beeldmerk.png';
-import raffaLogo from '../assets/clients/raffa.png';
-import yougoLogo from '../assets/clients/yougo24.png';
-import aehLogo from '../assets/clients/aeh.png';
-import veluwsekantLogo from '../assets/clients/veluwsekant.png';
+import { orgRef, breadcrumbSchema } from '../utils/seoSchemas.js';
+import { useI18n, whatsappLink, mailLink } from '../i18n.jsx';
 
-const LOGOS = { autosleutelsnel: asnMark, 'autosleutelsnel-be': asnMark, raffa: raffaLogo, yougo24: yougoLogo, aeh: aehLogo, veluwsekant: veluwsekantLogo };
 const T = {
-  nl: { visit: 'Bekijk de site', soon: 'Binnenkort live' },
-  en: { visit: 'Visit the site', soon: 'Launching soon' },
+  nl: {
+    badge: 'Werk en klanten', secondary: 'Website laten maken', visit: 'Bekijk de site', soon: 'Binnenkort live',
+    facts: [{ icon: 'badge', label: 'Elke site maatwerk' }, { icon: 'search', label: 'Gebouwd om gevonden te worden' }, { icon: 'phone', label: 'Op elk scherm getest' }],
+    listTitle: 'Projecten', listEm: 'op een rij.',
+  },
+  en: {
+    badge: 'Work and clients', secondary: 'Website design', visit: 'Visit the site', soon: 'Launching soon',
+    facts: [{ icon: 'badge', label: 'Every site custom' }, { icon: 'search', label: 'Built to be found' }, { icon: 'phone', label: 'Tested on every screen' }],
+    listTitle: 'Projects', listEm: 'at a glance.',
+  },
 };
 
+function Cases({ lang, t }) {
+  const ref = useReveal();
+  return (
+    <section className="bk-sec">
+      <style>{`
+        .wk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        @media (max-width: 900px) { .wk-grid { grid-template-columns: minmax(0, 1fr); } }
+        .wk-case { height: 100%; display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: var(--cb-paper); border: 1px solid rgba(26,24,21,0.12); transition: transform 220ms ease, box-shadow 220ms ease; }
+        .wk-case:hover { transform: translateY(-3px); box-shadow: 0 30px 60px -36px rgba(26,24,21,0.45); }
+        .wk-case.is-soon { border-style: dashed; border-color: color-mix(in oklab, var(--cb-green) 45%, transparent); }
+        .wk-top { height: 150px; display: grid; place-items: center; background: var(--cb-paper-2); position: relative; padding: 0 28px; }
+        .wk-top img { max-height: 54px; max-width: 70%; mix-blend-mode: multiply; }
+        .wk-top .mw { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; }
+        .wk-top .mw img { max-height: 50px; }
+        .wk-top .w { font-weight: 800; font-size: 32px; }
+        .wk-flag { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--cb-paper); border: 1px solid rgba(26,24,21,0.12); }
+        .wk-flag.soon { background: var(--cb-green); color: var(--cb-paper); border-color: var(--cb-green); }
+        .wk-body { padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .wk-body h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 28px; letter-spacing: -0.02em; margin: 0; }
+        .wk-meta { font-size: 14px; color: rgba(26,24,21,0.6); margin: 0; }
+        .wk-body p { margin: 0; font-size: 16px; line-height: 1.65; color: rgba(26,24,21,0.8); }
+        .wk-link { margin-top: auto; padding-top: 10px; color: var(--cb-green); font-weight: 600; text-decoration: none; }
+        .wk-link::after { content: " →"; }
+        .wk-link:focus-visible { outline: 2px solid var(--cb-green); outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) { .wk-case:hover { transform: none; } }
+      `}</style>
+      <div className="bk-wrap rv" ref={ref}>
+        <div className="bk-head"><h2 className="bk-title">{t.listTitle} <em>{t.listEm}</em></h2></div>
+        <ul className="wk-grid">
+          {WORK.map((w, i) => {
+            const logo = logoFor(w.key);
+            return (
+              <li key={w.key} className="rv-item" style={{ '--i': i }}>
+                <article className={`wk-case${w.soon ? ' is-soon' : ''}`}>
+                  <div className="wk-top">
+                    {logo?.word ? <span className="mw"><img src={logo.src} alt="" />{logo.word}</span>
+                      : logo?.src ? <img src={logo.src} alt="" /> : <span className="w">{w.name.toUpperCase()}</span>}
+                    {w.soon ? <span className="wk-flag soon">{t.soon}</span> : w.key === 'autosleutelsnel-be' ? <span className="wk-flag">BE</span> : w.key === 'autosleutelsnel' ? <span className="wk-flag">NL</span> : null}
+                  </div>
+                  <div className="wk-body">
+                    <h3>{w.name}</h3>
+                    <p className="wk-meta">{w.sector[lang] ?? w.sector.nl} · {w.place}</p>
+                    <p>{w[lang] ?? w.nl}</p>
+                    {!w.soon && <a className="wk-link" href={w.url} target="_blank" rel="noopener noreferrer">{t.visit}</a>}
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export default function Werk() {
-  const { lang } = usePageText();
+  const { lang } = useI18n();
   const page = PAGES.werk;
   const c = page[lang] ?? page.nl;
   const t = T[lang] ?? T.nl;
+  const cl = closingCopy(lang);
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -33,42 +95,15 @@ export default function Werk() {
   };
 
   return (
-    <PageLayout path={page.path} seo={page.seo} jsonLd={[itemList]} crumbs={[{ name: c.crumb, seoName: page.nl.crumb, path: page.path }]}
-      title={c.title} titleEm={c.titleEm} lede={c.lede} related={page.related}>
-      <style>{`
-        .wk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-        @media (max-width: 860px) { .wk-list { grid-template-columns: minmax(0, 1fr); } }
-        .wk-card { height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 20px;
-          background: var(--cb-paper-2); border: 1px solid rgba(26,24,21,0.12); }
-        .wk-card.is-soon { border-style: dashed; border-color: color-mix(in oklab, var(--cb-green) 45%, transparent); }
-        .wk-logo { height: 56px; display: flex; align-items: center; }
-        .wk-logo img { max-height: 48px; max-width: 220px; width: auto; height: auto; mix-blend-mode: multiply; }
-        .wk-word { font-weight: 800; font-size: 28px; letter-spacing: 0.01em; }
-        .wk-card h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 28px; letter-spacing: -0.02em; margin: 0; }
-        .wk-meta { font-size: 14px; color: rgba(26,24,21,0.6); margin: -6px 0 0; }
-        .wk-card p { margin: 0; font-size: 16px; line-height: 1.65; color: rgba(26,24,21,0.8); }
-        .wk-foot { margin-top: auto; padding-top: 8px; }
-        .wk-link { color: var(--cb-green); font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; }
-        .wk-link:focus-visible { outline: 2px solid var(--cb-green); outline-offset: 3px; }
-        .wk-soon { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--cb-paper); background: var(--cb-green); padding: 6px 12px; border-radius: 999px; }
-      `}</style>
-      <ul className="wk-list">
-        {WORK.map((w) => (
-          <li key={w.key}>
-            <article className={`wk-card${w.soon ? ' is-soon' : ''}`}>
-              <div className="wk-logo">{LOGOS[w.key] ? <img src={LOGOS[w.key]} alt="" loading="lazy" /> : <span className="wk-word">{w.name.toUpperCase()}</span>}</div>
-              <h2>{w.name}</h2>
-              <p className="wk-meta">{w.sector[lang] ?? w.sector.nl} · {w.place}</p>
-              <p>{w[lang] ?? w.nl}</p>
-              <div className="wk-foot">
-                {w.soon
-                  ? <span className="wk-soon">{t.soon}</span>
-                  : <a className="wk-link" href={w.url} target="_blank" rel="noopener noreferrer">{t.visit}</a>}
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
-    </PageLayout>
+    <main className="bk" style={{ background: 'var(--cb-paper)' }}>
+      <Seo title={page.seo.title} description={page.seo.description} path={page.path}
+        jsonLd={[itemList, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: page.nl.crumb, path: page.path }])]} />
+      <BlockStyles />
+      <BlockHero crumbs={[{ name: cl.home, path: '/' }, { name: c.crumb, path: page.path }]} badge={t.badge} title={c.title} titleEm={c.titleEm} lede={c.lede}
+        primary={{ label: cl.quote, to: '/#offerte' }} secondary={{ label: t.secondary, to: '/website-laten-maken' }} facts={t.facts} visual={<LogoStack logos={LOGOS} />} />
+      <Cases lang={lang} t={t} />
+      <StandardClosing lang={lang} whatsappLink={whatsappLink} mailLink={mailLink}
+        related={page.related.map((k) => ({ to: PAGES[k].path, label: PAGES[k][lang]?.crumb ?? PAGES[k].nl.crumb }))} />
+    </main>
   );
 }

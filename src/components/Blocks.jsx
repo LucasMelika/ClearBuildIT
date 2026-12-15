@@ -98,7 +98,7 @@ export function BlockStyles() {
       .bk-facts svg { width: 20px; height: 20px; color: var(--green); flex: none; }
 
       /* features grid */
-      .bk-feat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); list-style: none; margin: 0; padding: 0; }
+      .bk-feat { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); border-top: 1px solid var(--rule); list-style: none; margin: 0; padding: 0; }
       @media (max-width: 900px) { .bk-feat { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 560px) { .bk-feat { grid-template-columns: minmax(0, 1fr); } }
       .bk-feat li { padding: 32px 28px 32px 0; border-bottom: 1px solid var(--rule); }
@@ -116,8 +116,10 @@ export function BlockStyles() {
       .bk-dark .bk-lede { color: rgba(246,242,232,0.72); }
       .bk-dark-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 44px; list-style: none; padding: 0; }
       @media (max-width: 900px) { .bk-dark-cols { grid-template-columns: minmax(0, 1fr); } }
-      .bk-dark-cols li + li { border-left: 1px solid rgba(246,242,232,0.12); padding-left: 32px; }
-      @media (max-width: 900px) { .bk-dark-cols li + li { border-left: 0; padding-left: 0; } }
+      .bk-dark-cols > li + li, .bk-dark-cols > div + div { border-left: 1px solid rgba(246,242,232,0.12); padding-left: 32px; }
+      .bk-dark-cols.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      @media (max-width: 900px) { .bk-dark-cols.is-2 { grid-template-columns: minmax(0, 1fr); } }
+      @media (max-width: 900px) { .bk-dark-cols > li + li, .bk-dark-cols > div + div { border-left: 0 !important; padding-left: 0 !important; } }
       .bk-dark-cols svg { width: 24px; height: 24px; color: var(--cb-green-soft); margin-bottom: 14px; }
       .bk-dark-cols p { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(246,242,232,0.7); }
 
@@ -136,7 +138,7 @@ export function BlockStyles() {
       .bk-logos .mw img { max-height: 44px; }
 
       /* steps */
-      .bk-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; list-style: none; margin: 0; padding: 36px 0 0; }
+      .bk-steps { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 28px; list-style: none; margin: 0; padding: 36px 0 0; }
       @media (max-width: 900px) { .bk-steps { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 30px; } }
       .bk-steps::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--rule); }
       .bk-steps::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--green); transform-origin: left; transform: scaleX(1); }
@@ -248,7 +250,7 @@ export function BlockFeatures({ title, titleEm, lede, items }) {
     <section className="bk-sec">
       <div className="bk-wrap rv" ref={ref}>
         <div className="bk-head"><Title title={title} titleEm={titleEm} />{lede && <p className="bk-lede">{lede}</p>}</div>
-        <ul className="bk-feat">
+        <ul className="bk-feat" style={{ '--cols': items.length === 4 ? 2 : 3 }}>
           {items.map((it, i) => (
             <li key={it.title} className="rv-item" style={{ '--i': i }}>
               <div className="bk-feat-ic"><Icon name={it.icon} /></div>
@@ -305,7 +307,7 @@ export function BlockSteps({ title, titleEm, lede, steps }) {
     <section className="bk-sec">
       <div className="bk-wrap rv" ref={ref}>
         <div className="bk-head"><Title title={title} titleEm={titleEm} />{lede && <p className="bk-lede">{lede}</p>}</div>
-        <ol className="bk-steps">
+        <ol className="bk-steps" style={{ '--n': steps.length }}>
           {steps.map((s, i) => <li key={s.title} className="rv-item" style={{ '--i': i + 1 }}><h3>{s.title}</h3><p>{s.text}</p></li>)}
         </ol>
       </div>
@@ -403,5 +405,26 @@ export function BlockClosing({ relatedTitle, related = [], ctaTitle, ctaTitleEm,
         </div>
       </div>
     </section>
+  );
+}
+
+const CLOSING = {
+  nl: { relatedTitle: 'Verder lezen', ctaTitle: 'Benieuwd wat', ctaTitleEm: 'het kost?', ctaText: 'Vertel kort wat je nodig hebt. Je krijgt binnen 24 uur een eerlijke reactie met een vaste prijs per fase. Geen verplichtingen.', wa: 'Via WhatsApp', mail: 'Via e-mail', waIntro: 'Beste Lucas, ik wil graag een vrijblijvende offerte aanvragen.', mailSubject: 'Offerteaanvraag', home: 'Home', quote: 'Vraag een offerte aan' },
+  en: { relatedTitle: 'Read more', ctaTitle: 'Curious what', ctaTitleEm: 'it costs?', ctaText: 'Tell me briefly what you need. You get an honest reply with a fixed price per phase within 24 hours. No obligations.', wa: 'Via WhatsApp', mail: 'Via email', waIntro: 'Hi Lucas, I would like to request a free quote.', mailSubject: 'Quote request', home: 'Home', quote: 'Request a quote' },
+};
+export const closingCopy = (lang) => CLOSING[lang] ?? CLOSING.nl;
+
+/** Standard closing: related links plus the quote panel with WhatsApp and email. */
+export function StandardClosing({ lang, related, whatsappLink, mailLink }) {
+  const c = closingCopy(lang);
+  return (
+    <BlockClosing
+      relatedTitle={c.relatedTitle}
+      related={related}
+      ctaTitle={c.ctaTitle}
+      ctaTitleEm={c.ctaTitleEm}
+      ctaText={c.ctaText}
+      actions={[{ label: c.wa, to: whatsappLink(c.waIntro) }, { label: c.mail, to: mailLink(c.mailSubject) }]}
+    />
   );
 }

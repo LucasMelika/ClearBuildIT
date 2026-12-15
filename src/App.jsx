@@ -30,7 +30,9 @@ import Privacybeleid from './pages/Privacybeleid.jsx';
 import AlgemeneVoorwaarden from './pages/AlgemeneVoorwaarden.jsx';
 import CookieBeleid from './pages/CookieBeleid.jsx';
 import NotFound from './pages/NotFound.jsx';
-import ContentPage from './pages/ContentPage.jsx';
+import AppsPage from './pages/AppsPage.jsx';
+import BrandingPage from './pages/BrandingPage.jsx';
+import WerkwijzePage from './pages/WerkwijzePage.jsx';
 import Werk from './pages/Werk.jsx';
 import OverMij from './pages/OverMij.jsx';
 import Faq from './pages/Faq.jsx';
@@ -48,9 +50,9 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/website-laten-maken" element={<WebsitePage />} />
         <Route path="/website-laten-maken/:slug" element={<CityPage />} />
-        <Route path="/webdesign-en-branding" element={<ContentPage pageKey="branding" />} />
-        <Route path="/apps-en-software" element={<ContentPage pageKey="software" />} />
-        <Route path="/werkwijze" element={<ContentPage pageKey="werkwijze" />} />
+        <Route path="/webdesign-en-branding" element={<BrandingPage />} />
+        <Route path="/apps-en-software" element={<AppsPage />} />
+        <Route path="/werkwijze" element={<WerkwijzePage />} />
         <Route path="/werk" element={<Werk />} />
         <Route path="/over-mij" element={<OverMij />} />
         <Route path="/veelgestelde-vragen" element={<Faq />} />
