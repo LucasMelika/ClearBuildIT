@@ -6,7 +6,7 @@ export const CONTACT = {
   whatsappDisplay: '+31 6 42 26 21 00',
 };
 
-const translations = {
+export const translations = {
   nl: {
     nav: {
       items: [
