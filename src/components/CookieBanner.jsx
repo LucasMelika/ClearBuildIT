@@ -28,6 +28,8 @@ export default function CookieBanner() {
   const [preferences, setPreferences] = useState(false);
 
   useEffect(() => {
+    // The prerender step loads pages with ?prerender; the banner must not end up in the static HTML.
+    if (new URLSearchParams(window.location.search).has('prerender')) return;
     const stored = localStorage.getItem('cookie-consent');
     if (!stored) setHasConsented(false);
   }, []);

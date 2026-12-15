@@ -29,6 +29,9 @@ if (import.meta.env.VITE_SENTRY_DSN) {
 // Google Analytics: only after the visitor accepted analytics cookies
 initAnalyticsIfConsented();
 
+// Prerendered pages ship their own head tags; Helmet re-adds them, so drop the static copies first.
+document.querySelectorAll('head [data-rh]').forEach((el) => el.remove());
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
