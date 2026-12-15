@@ -1,5 +1,6 @@
 # Elke pagina staat als map met index.html (geprerenderd). Geen SPA-terugval meer,
 # zodat onbekende URL's een echte 404 geven in plaats van de homepage.
+Options -Indexes
 DirectoryIndex index.html
 DirectorySlash Off
 ErrorDocument 404 /404.html
