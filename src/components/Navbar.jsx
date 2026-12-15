@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import logo from '../assets/logoTrans.png';
 import logoMark from '../assets/logoMark.png';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useI18n, LangToggle, CONTACT, whatsappLink, mailLink } from '../i18n.jsx';
 import { WhatsAppIcon, MailIcon } from './ContactForm.jsx';
 
@@ -10,29 +10,15 @@ export default function Navbar() {
   const primary = T.nav.items;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const { pathname } = useLocation();
+  const isActive = (href) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-      const sections = primary.map((item) => item.href.replace('#', '')).filter(Boolean);
-      let current = '';
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            current = section;
-            break;
-          }
-        }
-      }
-      setActiveSection(current);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [primary]);
+  }, []);
 
   // Lock page scroll + close on Escape while the drawer is open
   useEffect(() => {
@@ -47,14 +33,8 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const go = (href) => (e) => {
-    setOpen(false);
-    if (href.startsWith('#')) {
-      e.preventDefault();
-      const target = document.querySelector(href);
-      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
-    }
-  };
+  const close = () => setOpen(false);
+  const OFFERTE = { pathname: '/', hash: '#offerte' };
 
   return (
     <>
@@ -283,20 +263,17 @@ export default function Navbar() {
           </Link>
 
           <nav className="cb-nav-links" aria-label="Primary">
-            {primary.map((item) => {
-              const key = item.href.replace('#', '');
-              return (
-                <a key={item.label} href={item.href} className={`cb-nav-link ${activeSection === key ? 'active' : ''}`}>
-                  {item.label}
-                </a>
-              );
-            })}
+            {primary.map((item) => (
+              <Link key={item.label} to={item.href} className={`cb-nav-link ${isActive(item.href) ? 'active' : ''}`} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
-          <a href="#offerte" className="cb-nav-cta">
+          <Link to={OFFERTE} className="cb-nav-cta">
             <span className="dot" />
             <span>{T.nav.cta}</span>
-          </a>
+          </Link>
 
           <div className="cb-nav-right">
             <LangToggle variant="nav" />
@@ -324,17 +301,13 @@ export default function Navbar() {
 
             <div className="cb-drawer-label">{T.nav.drawer.navigation}</div>
             <ul className="cb-drawer-links">
-              {primary.map((item, i) => {
-                const key = item.href.replace('#', '');
-                return (
-                  <li key={item.label}>
-                    <a href={item.href} onClick={go(item.href)} className={activeSection === key ? 'active' : ''}>
-                      <span>{item.label}</span>
-                      <span className="idx">0{i + 1} →</span>
-                    </a>
-                  </li>
-                );
-              })}
+              {primary.map((item) => (
+                <li key={item.label}>
+                  <Link to={item.href} onClick={close} className={isActive(item.href) ? 'active' : ''}>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
 
             <div className="cb-drawer-label">{T.nav.drawer.contact}</div>
@@ -347,9 +320,9 @@ export default function Navbar() {
 
             <div className="cb-drawer-quote cb-drawer-quote--bottom">
               <div className="t">{T.nav.drawer.quoteTitlePre}<em>{T.nav.drawer.quoteTitleEm}</em></div>
-              <a href="#offerte" onClick={go('#offerte')} className="cb-drawer-btn cb-drawer-btn--primary">
+              <Link to={OFFERTE} onClick={close} className="cb-drawer-btn cb-drawer-btn--primary">
                 {T.nav.drawer.cta}
-              </a>
+              </Link>
               <div className="row">
                 <a href={whatsappLink(T.form.waIntro)} target="_blank" rel="noopener noreferrer" className="cb-drawer-btn wa">
                   <WhatsAppIcon size={15} />{T.nav.drawer.whatsapp}

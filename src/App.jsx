@@ -4,11 +4,21 @@ import { trackPageview } from './utils/analytics.js';
 
 // Scroll to top on route change
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   React.useEffect(() => {
-    window.scrollTo(0, 0);
     trackPageview(pathname);
-  }, [pathname]);
+    if (!hash) { window.scrollTo(0, 0); return undefined; }
+    // The target section may not be rendered yet right after a route change.
+    let tries = 0;
+    const id = setInterval(() => {
+      const el = document.getElementById(hash.slice(1));
+      if (el || ++tries > 20) {
+        clearInterval(id);
+        el?.scrollIntoView({ block: 'start' });
+      }
+    }, 50);
+    return () => clearInterval(id);
+  }, [pathname, hash]);
   return null;
 }
 import Navbar from './components/Navbar.jsx';

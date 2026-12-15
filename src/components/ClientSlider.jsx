@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n.jsx';
 
 /**
@@ -140,6 +141,7 @@ export default function ClientSlider() {
         @media (max-width: 560px) { .cb-clients-head .cnt { display: none; } }
         .cb-clients-head .lbl::after { content: ""; width: 48px; height: 1px; background: var(--rule); }
         .cb-clients-head .cnt b { color: var(--accent); font-weight: 500; }
+        .cb-clients-more { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
 
         .cb-marquee {
           position: relative;
@@ -219,7 +221,7 @@ export default function ClientSlider() {
         <div className="cb-clients-wrap">
           <div className="cb-clients-head">
             <span className="lbl">{T.clients.label}</span>
-            <span className="cnt"><b>{CLIENT_COUNT}</b> {T.clients.count}</span>
+            <span className="cnt"><b>{CLIENT_COUNT}</b> {T.clients.count} · <Link to="/werk" className="cb-clients-more">{T.clients.viewWork}</Link></span>
           </div>
           <div className="cb-marquee">
             <div className="cb-track">

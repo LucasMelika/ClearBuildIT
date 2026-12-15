@@ -1,6 +1,8 @@
 import React from 'react';
 import logo from '../assets/logoTrans.png';
+import { Link } from 'react-router-dom';
 import { useI18n, CONTACT, whatsappLink } from '../i18n.jsx';
+import { CITIES } from '../content/cities.js';
 
 export default function Footer() {
   const { T } = useI18n();
@@ -42,7 +44,7 @@ export default function Footer() {
         .cb-foot-top {
           padding: 80px 0 48px;
           display: grid;
-          grid-template-columns: 1.6fr 1fr 1fr 1fr;
+          grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
           gap: 48px;
           border-bottom: 1px solid rgba(246,242,232,0.12);
         }
@@ -180,7 +182,7 @@ export default function Footer() {
               <h3>{T.footer.colServices}</h3>
               <ul>
                 {T.footer.services.map((s) => (
-                  <li key={s}><a href="#diensten">{s}</a></li>
+                  <li key={s.href}><Link to={s.href}>{s.label}</Link></li>
                 ))}
               </ul>
             </div>
@@ -189,8 +191,18 @@ export default function Footer() {
               <h3>{T.footer.colInfo}</h3>
               <ul>
                 {T.footer.info.map((it) => (
-                  <li key={it.href}><a href={it.href}>{it.label}</a></li>
+                  <li key={it.href}><Link to={it.href.startsWith('/#') ? { pathname: '/', hash: it.href.slice(1) } : it.href}>{it.label}</Link></li>
                 ))}
+              </ul>
+            </div>
+
+            <div className="cb-foot-col">
+              <h3>{T.footer.colCities}</h3>
+              <ul>
+                {CITIES.slice(0, 10).map((c) => (
+                  <li key={c.slug}><Link to={`/website-laten-maken/${c.slug}`}>{c.name}</Link></li>
+                ))}
+                <li><Link to={{ pathname: '/website-laten-maken', hash: '#werkgebied' }}>{T.footer.allCities}</Link></li>
               </ul>
             </div>
 

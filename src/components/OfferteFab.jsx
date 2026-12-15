@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useI18n, whatsappLink, mailLink } from '../i18n.jsx';
 import { WhatsAppIcon, MailIcon } from './ContactForm.jsx';
 
@@ -83,9 +83,9 @@ export default function OfferteFab() {
         }
       `}</style>
       <div className={`cb-fab ${show ? 'is-on' : ''}`} aria-hidden={!show}>
-        <a href="#offerte" className="cb-fab-label" tabIndex={show ? 0 : -1}>
+        <Link to={{ pathname: '/', hash: '#offerte' }} className="cb-fab-label" tabIndex={show ? 0 : -1}>
           {T.fab.label}
-        </a>
+        </Link>
         <a
           href={whatsappLink(T.form.waIntro)}
           target="_blank" rel="noopener noreferrer"

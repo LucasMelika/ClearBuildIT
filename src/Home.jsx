@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Seo from './components/Seo.jsx';
 import { organizationSchema, websiteSchema, personSchema } from './utils/seoSchemas.js';
 import ContactForm, { WhatsAppIcon, MailIcon } from './components/ContactForm';
@@ -443,6 +444,7 @@ export default function Home() {
           display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
         }
         .cb-proc-foot-text { color: var(--muted); line-height: 1.8; }
+        .cb-more-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
         /* ─────────────────────────── 06 waarom ─────────────────────────── */
         .cb-why-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--rule); }
@@ -592,7 +594,10 @@ export default function Home() {
                     {T.about.tags.map((t) => <span key={t}>{t}</span>)}
                   </div>
                 </div>
-                <a href="#offerte" className="cb-btn cb-btn-primary">{T.about.cta}<span className="arr">→</span></a>
+                <div className="cb-more-row">
+                  <Link to="/over-mij" className="cb-btn cb-btn-ghost">{T.about.more}</Link>
+                  <a href="#offerte" className="cb-btn cb-btn-primary">{T.about.cta}<span className="arr">→</span></a>
+                </div>
               </div>
             </div>
           </div>
@@ -614,11 +619,11 @@ export default function Home() {
 
           <div className="cb-serv">
             {T.services.items.map((s, i) => (
-              <a href="#offerte" className="cb-serv-row" key={s.title}>
+              <Link to={s.href} className="cb-serv-row" key={s.title}>
                 <span className="cb-serv-title">{s.title}</span>
                 <span className="desc">{s.desc}</span>
                 <span className="arr"><span className="dot" />{s.cta}</span>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -715,9 +720,12 @@ export default function Home() {
               {T.process.footTextL1}<br />
               {T.process.footTextL2}
             </div>
-            <a href="#offerte" className="cb-btn cb-btn-primary">
-              {T.process.footCta}<span className="arr">→</span>
-            </a>
+            <div className="cb-more-row">
+              <Link to="/werkwijze" className="cb-btn cb-btn-ghost">{T.process.more}</Link>
+              <a href="#offerte" className="cb-btn cb-btn-primary">
+                {T.process.footCta}<span className="arr">→</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

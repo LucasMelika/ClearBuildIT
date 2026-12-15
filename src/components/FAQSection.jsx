@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useI18n } from '../i18n.jsx';
 
@@ -138,6 +139,7 @@ export default function FAQSection() {
           text-decoration: none; border: 1px solid var(--paper);
           transition: all 200ms ease;
         }
+        .cb-faq-cta--ghost { background: transparent; color: var(--paper); border-color: rgba(26,24,21,0.25); }
         .cb-faq-cta:hover { background: var(--accent); border-color: var(--accent); color: var(--cb-paper); transform: translateY(-1px); }
       `}</style>
 
@@ -177,9 +179,12 @@ export default function FAQSection() {
               {T.faq.footL1}<br/>
               {T.faq.footL2}
             </div>
-            <a href="#offerte" className="cb-faq-cta">
-              {T.faq.footCta}
-            </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <Link to="/veelgestelde-vragen" className="cb-faq-cta cb-faq-cta--ghost">{T.faq.all}</Link>
+              <a href="#offerte" className="cb-faq-cta">
+                {T.faq.footCta}
+              </a>
+            </div>
           </div>
         </div>
       </section>

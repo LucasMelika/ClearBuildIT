@@ -10,11 +10,11 @@ export const translations = {
   nl: {
     nav: {
       items: [
-        { label: 'Over mij', href: '#over' },
-        { label: 'Diensten', href: '#diensten' },
-        { label: 'Offerte', href: '#offerte' },
-        { label: 'Proces', href: '#proces' },
-        { label: 'FAQ', href: '#faq' },
+        { label: 'Werk', href: '/werk' },
+        { label: 'Diensten', href: '/website-laten-maken' },
+        { label: 'Werkwijze', href: '/werkwijze' },
+        { label: 'Over mij', href: '/over-mij' },
+        { label: 'FAQ', href: '/veelgestelde-vragen' },
       ],
       cta: 'Vrijblijvende offerte',
       ctaShort: 'Offerte aanvragen',
@@ -72,6 +72,7 @@ export const translations = {
       comingSoon: 'Binnenkort live',
       soonBadge: 'Soon',
       visit: 'Bekijk de site',
+      viewWork: 'Bekijk het werk',
     },
     banner: {
       label: 'Werkwijze in beeld',
@@ -129,6 +130,7 @@ export const translations = {
       ],
       tags: ['React', 'Next.js', 'Astro', 'Figma', 'Tailwind', 'Sanity'],
       cta: 'Vraag een offerte aan',
+      more: 'Meer over mij',
     },
     services: {
       sectionLabel: 'Diensten',
@@ -137,9 +139,9 @@ export const translations = {
       lede:
         'Alles wat je nodig hebt om online te verschijnen zoals je bedrijf verdient. Ontwerp, bouw, hosting en onderhoud. Eén aanspreekpunt, één maker. Softwareprojecten alleen op aanvraag.',
       items: [
-        { title: 'Bedrijfswebsites', desc: 'Maatwerk websites met eigen ontwerp, snelle laadtijden en volledige controle over content. Geen templates, geen page builders. Pixel-perfect gebouwd rond jouw merk.', cta: 'Vraag offerte aan' },
-        { title: 'Design & branding', desc: 'Van moodboard tot design systeem. Ontwerpen die passen bij je merk, verkopen, en er over vijf jaar nog steeds fris uitzien. Optioneel als losse fase.', cta: 'Vraag offerte aan' },
-        { title: 'Maatwerk software', desc: 'Klantportalen, dashboards, interne tools of complete SaaS-platformen. Ik bouw ook software, maar alleen als scope en fit kloppen. Vraag naar de mogelijkheden.', cta: 'Vraag mogelijkheden' },
+        { title: 'Bedrijfswebsites', desc: 'Maatwerk websites met eigen ontwerp, snelle laadtijden en volledige controle over content. Geen templates, geen page builders. Pixel-perfect gebouwd rond jouw merk.', cta: 'Lees meer', href: '/website-laten-maken' },
+        { title: 'Design & branding', desc: 'Van moodboard tot design systeem. Ontwerpen die passen bij je merk, verkopen, en er over vijf jaar nog steeds fris uitzien. Optioneel als losse fase.', cta: 'Lees meer', href: '/webdesign-en-branding' },
+        { title: 'Maatwerk software', desc: 'Klantportalen, dashboards, interne tools of complete SaaS-platformen. Ik bouw ook software, maar alleen als scope en fit kloppen. Vraag naar de mogelijkheden.', cta: 'Lees meer', href: '/maatwerk-software' },
       ],
     },
     offerte: {
@@ -184,6 +186,7 @@ export const translations = {
       footTextL1: 'Gemiddelde oplevertijd · 3–5 weken',
       footTextL2: 'Vast aanspreekpunt · Wekelijkse preview',
       footCta: 'Vraag een offerte aan',
+      more: 'Bekijk de werkwijze',
     },
     features: {
       sectionLabel: 'Waarom',
@@ -207,6 +210,7 @@ export const translations = {
       footL1: 'Geen antwoord gevonden?',
       footL2: 'Ik reageer doorgaans binnen 24 uur.',
       footCta: 'Stel je vraag →',
+      all: 'Alle vragen',
       items: [
         { question: 'Wat kost een website?', answer: 'Dat hangt af van wat je nodig hebt: een compacte one-pager is iets anders dan een uitgebreide bedrijfswebsite. Daarom werk ik met een vrijblijvende offerte: je vertelt kort wat je wil, ik reageer binnen 24 uur met een eerlijke inschatting en een vaste prijs per fase. Geen uurtje-factuurtje, geen verrassingen.' },
         { question: 'Is een offerte echt vrijblijvend?', answer: 'Ja. Je zit nergens aan vast. Je stuurt een berichtje via WhatsApp of e-mail, we bespreken kort je wensen en budget, en pas als het plan én de prijs voor jou kloppen, gaan we van start.' },
@@ -260,10 +264,20 @@ export const translations = {
     footer: {
       tagline: 'Ik ontwerp en bouw maatwerk websites voor bedrijven die online de aandacht willen die hun vak verdient. Vraag vrijblijvend een offerte aan via e-mail of WhatsApp.',
       colServices: 'Diensten',
-      services: ['Bedrijfswebsites', 'Design & branding', 'SEO & hosting', 'Maatwerk software'],
+      services: [
+        { label: 'Website laten maken', href: '/website-laten-maken' },
+        { label: 'Webdesign en branding', href: '/webdesign-en-branding' },
+        { label: 'Maatwerk software', href: '/maatwerk-software' },
+        { label: 'Werk', href: '/werk' },
+      ],
+      colCities: 'Steden',
+      allCities: 'Alle steden',
       colInfo: 'Info',
       info: [
         { label: 'Vrijblijvende offerte', href: '/#offerte' },
+        { label: 'Werkwijze', href: '/werkwijze' },
+        { label: 'Over mij', href: '/over-mij' },
+        { label: 'Veelgestelde vragen', href: '/veelgestelde-vragen' },
         { label: 'Privacybeleid', href: '/privacybeleid' },
         { label: 'Algemene voorwaarden', href: '/algemene-voorwaarden' },
         { label: 'Cookiebeleid', href: '/cookie-beleid' },
@@ -304,11 +318,11 @@ export const translations = {
   en: {
     nav: {
       items: [
-        { label: 'About', href: '#over' },
-        { label: 'Services', href: '#diensten' },
-        { label: 'Quote', href: '#offerte' },
-        { label: 'Process', href: '#proces' },
-        { label: 'FAQ', href: '#faq' },
+        { label: 'Work', href: '/werk' },
+        { label: 'Services', href: '/website-laten-maken' },
+        { label: 'Process', href: '/werkwijze' },
+        { label: 'About', href: '/over-mij' },
+        { label: 'FAQ', href: '/veelgestelde-vragen' },
       ],
       cta: 'Free quote',
       ctaShort: 'Get a quote',
@@ -366,6 +380,7 @@ export const translations = {
       comingSoon: 'Launching soon',
       soonBadge: 'Soon',
       visit: 'Visit the site',
+      viewWork: 'View the work',
     },
     banner: {
       label: 'How it comes together',
@@ -423,6 +438,7 @@ export const translations = {
       ],
       tags: ['React', 'Next.js', 'Astro', 'Figma', 'Tailwind', 'Sanity'],
       cta: 'Request a quote',
+      more: 'More about me',
     },
     services: {
       sectionLabel: 'Services',
@@ -430,9 +446,9 @@ export const translations = {
       titleLine2: 'one specialism.',
       lede: 'Everything you need to show up online the way your business deserves. Design, build, hosting and maintenance. One point of contact, one maker. Software projects on request.',
       items: [
-        { title: 'Business websites', desc: 'Custom websites with bespoke design, fast load times and full content control. No templates, no page builders. Pixel-perfect around your brand.', cta: 'Request a quote' },
-        { title: 'Design & branding', desc: 'From moodboard to design system. Designs that fit your brand, sell, and still look fresh five years from now. Optional as a standalone phase.', cta: 'Request a quote' },
-        { title: 'Custom software', desc: 'Customer portals, dashboards, internal tools or full SaaS platforms. I do build software, but only when scope and fit are right. Ask about the possibilities.', cta: 'Ask about it' },
+        { title: 'Business websites', desc: 'Custom websites with bespoke design, fast load times and full content control. No templates, no page builders. Pixel-perfect around your brand.', cta: 'Read more', href: '/website-laten-maken' },
+        { title: 'Design & branding', desc: 'From moodboard to design system. Designs that fit your brand, sell, and still look fresh five years from now. Optional as a standalone phase.', cta: 'Read more', href: '/webdesign-en-branding' },
+        { title: 'Custom software', desc: 'Customer portals, dashboards, internal tools or full SaaS platforms. I do build software, but only when scope and fit are right. Ask about the possibilities.', cta: 'Read more', href: '/maatwerk-software' },
       ],
     },
     offerte: {
@@ -477,6 +493,7 @@ export const translations = {
       footTextL1: 'Average delivery · 3–5 weeks',
       footTextL2: 'Single point of contact · Weekly preview',
       footCta: 'Request a quote',
+      more: 'See the process',
     },
     features: {
       sectionLabel: 'Why',
@@ -500,6 +517,7 @@ export const translations = {
       footL1: 'No answer found?',
       footL2: 'I typically reply within 24 hours.',
       footCta: 'Ask your question →',
+      all: 'All questions',
       items: [
         { question: 'What does a website cost?', answer: 'It depends on what you need: a compact one-pager is a different thing from a full business website. That is why I work with a free, no-obligation quote: you tell me briefly what you want, I reply within 24 hours with an honest estimate and a fixed price per phase. No hourly billing, no surprises.' },
         { question: 'Is the quote really no-obligation?', answer: 'Yes. You are not tied to anything. You send a message via WhatsApp or email, we briefly discuss your wishes and budget, and only when both the plan and the price work for you do we start.' },
@@ -553,10 +571,20 @@ export const translations = {
     footer: {
       tagline: 'I design and build custom websites for businesses that want the online attention their craft deserves. Request a free, no-obligation quote via email or WhatsApp.',
       colServices: 'Services',
-      services: ['Business websites', 'Design & branding', 'SEO & hosting', 'Custom software'],
+      services: [
+        { label: 'Website design', href: '/website-laten-maken' },
+        { label: 'Web design and branding', href: '/webdesign-en-branding' },
+        { label: 'Custom software', href: '/maatwerk-software' },
+        { label: 'Work', href: '/werk' },
+      ],
+      colCities: 'Cities',
+      allCities: 'All cities',
       colInfo: 'Info',
       info: [
         { label: 'Free quote', href: '/#offerte' },
+        { label: 'Process', href: '/werkwijze' },
+        { label: 'About', href: '/over-mij' },
+        { label: 'FAQ', href: '/veelgestelde-vragen' },
         { label: 'Privacy policy', href: '/privacybeleid' },
         { label: 'Terms & conditions', href: '/algemene-voorwaarden' },
         { label: 'Cookie policy', href: '/cookie-beleid' },
