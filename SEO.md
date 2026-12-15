@@ -26,11 +26,27 @@ Perplexity, Gemini), en wat je zelf nog moet regelen.
 
 ## Online zetten (Strato)
 
-1. `npm run build` (draait sitemap, build, prerender en audit).
-2. Upload de volledige inhoud van `dist/` naar de webroot, inclusief `.htaccess`, `404.html`,
-   `llms.txt`, `robots.txt` en `sitemap.xml`.
-3. Controleer na upload: `https://clearbuild-it.nl/werk`, `/werk/` (moet doorsturen),
-   `/website-laten-maken/utrecht` en een niet-bestaande URL (moet 404 geven).
+Eén commando: `npm run deploy`. Dat bouwt de site, draait alle controles, maakt een back-up van de
+live map in `deploy-backups/` en uploadt `dist/` via SFTP naar de map van clearbuild-it.nl. Er wordt
+op de server nooit iets verwijderd, en het script weigert te uploaden naar de root van het webspace
+(daar staan ook andere sites).
+
+Eenmalig instellen:
+1. Stel in de Strato-klantenlogin onder *SFTP & SSH* een wachtwoord in voor de toegang
+   (of maak een aparte toegang aan met alleen de map van clearbuild-it.nl).
+2. Zet `.env.deploy` klaar (voorbeeld: `.env.deploy.example`). Server en gebruiker staan er al in.
+3. `npm run deploy:setup-key` plaatst je SSH-sleutel op Strato; je typt het SFTP-wachtwoord
+   daarbij twee keer in de terminal. Daarna is geen wachtwoord meer nodig.
+4. `npm run deploy:list` toont de mappen; vul de map van clearbuild-it.nl in als `STRATO_DIR`.
+5. `npm run deploy -- --dry-run` laat zien wat er geüpload wordt, zonder iets te versturen.
+
+Daarna is live zetten altijd: `npm run deploy`.
+
+Na de eerste upload controleren: `https://clearbuild-it.nl/werk`, `/werk/` (moet doorsturen),
+`/website-laten-maken/utrecht` en een niet-bestaande URL (moet 404 geven).
+
+Later nog makkelijker: met GitHub Actions kan elke push naar `main` automatisch deployen. Daarvoor
+komen host, gebruiker, map en de privésleutel als *secrets* in GitHub.
 
 ## Moet je zelf nog doen (eenmalig, buiten de code)
 

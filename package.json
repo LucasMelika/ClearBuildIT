@@ -9,6 +9,9 @@
     "prebuild": "node scripts/sitemap.mjs",
     "build": "vite build && node scripts/prerender.mjs && node scripts/audit.mjs && node scripts/mount-check.mjs",
     "test": "node --test 'scripts/*.test.mjs'",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:setup-key": "node scripts/deploy.mjs --setup-key",
+    "deploy:list": "node scripts/deploy.mjs --list",
     "preview": "vite preview",
     "mail:test": "node server/sendTest.js",
     "mail:inbox": "node server/readInbox.js"
