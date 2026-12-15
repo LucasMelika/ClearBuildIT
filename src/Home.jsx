@@ -1,5 +1,5 @@
-import { Helmet } from 'react-helmet-async';
-import { seoMeta, breadcrumbSchema } from './utils/seoSchemas.js';
+import Seo from './components/Seo.jsx';
+import { organizationSchema, websiteSchema, personSchema } from './utils/seoSchemas.js';
 import ContactForm, { WhatsAppIcon, MailIcon } from './components/ContactForm';
 import FAQSection from './components/FAQSection';
 import ClientSlider from './components/ClientSlider';
@@ -15,43 +15,12 @@ export default function Home() {
 
   return (
     <>
-      <Helmet>
-        <title>{seoMeta.home.title}</title>
-        <meta name="description" content={seoMeta.home.description} />
-        <meta name="keywords" content={seoMeta.home.keywords} />
-        <meta name="author" content="ClearBuildIT" />
-        <meta name="theme-color" content="#F6F2E8" />
-        <link rel="canonical" href={seoMeta.home.canonical} />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={seoMeta.home.ogTitle} />
-        <meta property="og:description" content={seoMeta.home.ogDescription} />
-        <meta property="og:url" content={seoMeta.home.canonical} />
-        <meta property="og:image" content={seoMeta.home.ogImage} />
-        <meta property="og:image:alt" content="Illustratie van een maatwerk website en app door ClearBuildIT" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:site_name" content="ClearBuildIT" />
-        <meta property="og:locale" content="nl_NL" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={seoMeta.home.ogTitle} />
-        <meta name="twitter:description" content={seoMeta.home.ogDescription} />
-        <meta name="twitter:image" content={seoMeta.home.ogImage} />
-        <meta name="twitter:site" content="@ClearBuildIT" />
-
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbSchema([
-            { name: 'Home', url: 'https://clearbuild-it.nl' },
-            { name: 'Over mij', url: 'https://clearbuild-it.nl#over' },
-            { name: 'Diensten', url: 'https://clearbuild-it.nl#diensten' },
-            { name: 'Offerte', url: 'https://clearbuild-it.nl#offerte' },
-          ]))}
-        </script>
-      </Helmet>
+      <Seo
+        title="Website laten maken | Maatwerk websites | ClearBuildIT"
+        description="ClearBuildIT ontwerpt en bouwt maatwerk websites voor bedrijven in heel Nederland. Snel, goed vindbaar, zonder templates en met een vaste prijs per fase."
+        path="/"
+        jsonLd={[organizationSchema, websiteSchema, personSchema]}
+      />
 
     <main className="min-h-screen scroll-smooth" style={{ background: '#F6F2E8' }}>
       <style>{`

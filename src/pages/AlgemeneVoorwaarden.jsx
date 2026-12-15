@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import Seo from '../components/Seo.jsx';
 
 const ACCENT = '#0B7E40';
 const PAPER = '#F6F2E8';
@@ -217,7 +218,7 @@ const SECTIONS = [
           <a href="mailto:clearbuildit@gmail.com">clearbuildit@gmail.com</a>
         </div>
         <div>
-          <span className="cl">L ·</span> Zoetermeer, Nederland
+          <span className="cl">KvK ·</span> 89230213, Nederland
         </div>
       </div>
     ),
@@ -264,8 +265,8 @@ export default function AlgemeneVoorwaarden() {
 
   return (
     <>
+      <Seo title="Algemene voorwaarden | ClearBuildIT" description="De algemene voorwaarden van ClearBuildIT voor het ontwerpen, bouwen, hosten en onderhouden van websites en software." path="/algemene-voorwaarden" />
       <Helmet>
-        <title>Algemene Voorwaarden · ClearBuildIT</title>
         <style>{`
           .tc-root {
             --paper: ${PAPER};
@@ -488,7 +489,7 @@ export default function AlgemeneVoorwaarden() {
               <em>voorwaarden</em>
             </h1>
             <div className="tc-meta tc-rise tc-rise-3">
-              <div><b>Uitgever</b> · ClearBuildIT, Zoetermeer</div>
+              <div><b>Uitgever</b> · ClearBuildIT, KvK 89230213</div>
               <div><b>Laatst bijgewerkt</b> · {today}</div>
               <div><b>Recht</b> · Nederland</div>
             </div>

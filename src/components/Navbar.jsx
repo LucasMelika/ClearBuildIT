@@ -341,7 +341,7 @@ export default function Navbar() {
             <div className="cb-drawer-meta">
               <div><span>{T.nav.drawer.email}</span><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></div>
               <div><span>{T.nav.drawer.whatsapp}</span><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">{CONTACT.whatsappDisplay}</a></div>
-              <div><span>{T.nav.drawer.location}</span><b>Zoetermeer · NL</b></div>
+              <div><span>{T.nav.drawer.location}</span><b>{T.nav.drawer.locationValue}</b></div>
               <div><span>{T.nav.drawer.hours}</span><b>{T.nav.drawer.hoursValue}</b></div>
             </div>
 

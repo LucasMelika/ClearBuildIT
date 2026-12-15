@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import Seo from '../components/Seo.jsx';
 
 export default function NotFound() {
   return (
     <>
+      <Seo title="Pagina niet gevonden | ClearBuildIT" description="Deze pagina bestaat niet (meer). Ga terug naar de homepage van ClearBuildIT of vraag direct een offerte aan." path="/404" noindex />
       <Helmet>
-        <title>404 · Pagina niet gevonden | ClearBuildIT</title>
-        <meta name="robots" content="noindex" />
         <style>{`
           .nf-root {
             --paper: #F6F2E8;

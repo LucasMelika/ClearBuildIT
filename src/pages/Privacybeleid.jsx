@@ -8,7 +8,7 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          ClearBuildIT, gevestigd te Zoetermeer, Nederland (hierna &ldquo;we&rdquo;,
+          ClearBuildIT, ingeschreven bij de KvK onder nummer 89230213 (hierna &ldquo;we&rdquo;,
           &ldquo;ons&rdquo; of &ldquo;wij&rdquo;) is verantwoordelijk voor de
           verwerking van je persoonlijke gegevens conform de Algemene Verordening
           Gegevensbescherming (AVG) en de Wet Bescherming Persoonsgegevens.
@@ -145,7 +145,9 @@ const SECTIONS = [
 export default function Privacybeleid() {
   return (
     <LegalLayout
-      pageTitle="Privacybeleid · ClearBuildIT"
+      pageTitle="Privacybeleid | ClearBuildIT"
+      path="/privacybeleid"
+      description="Hoe ClearBuildIT omgaat met je persoonsgegevens: welke gegevens we verwerken, waarom, hoe lang en welke rechten je hebt."
       docLabel="Document · NL"
       docNumber="Versie 1.0"
       title="Privacy"

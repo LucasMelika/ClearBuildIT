@@ -121,7 +121,7 @@ const SECTIONS = [
         <p>Vragen over ons cookiebeleid?</p>
         <p>
           <span className="cl">E-mail</span> <a href="mailto:clearbuildit@gmail.com">clearbuildit@gmail.com</a><br/>
-          <span className="cl">Locatie</span> Zoetermeer, Nederland
+          <span className="cl">KvK</span> 89230213
         </p>
       </>
     ),
@@ -131,7 +131,9 @@ const SECTIONS = [
 export default function CookieBeleid() {
   return (
     <LegalLayout
-      pageTitle="Cookiebeleid · ClearBuildIT"
+      pageTitle="Cookiebeleid | ClearBuildIT"
+      path="/cookie-beleid"
+      description="Welke cookies ClearBuildIT gebruikt, waarvoor, en hoe je je voorkeuren zelf aanpast of intrekt."
       docLabel="Document · NL"
       docNumber="Versie 1.0"
       title="Cookie"

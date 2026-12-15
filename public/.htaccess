@@ -1,4 +1,9 @@
-# HTTPS afdwingen + SPA routing (relatief, werkt ook in submap)
+# Elke pagina staat als map met index.html (geprerenderd). Geen SPA-terugval meer,
+# zodat onbekende URL's een echte 404 geven in plaats van de homepage.
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -6,11 +11,13 @@
   RewriteCond %{HTTPS} !=on
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-  # SPA: alle routes naar index.html
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . index.html [L]
+  # Slash aan het eind weg (behalve de homepage): /werk/ -> /werk
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # /werk -> /werk/index.html zonder redirect
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ /$1/index.html [L]
 </IfModule>
 
 # Caching voor statische assets
@@ -26,7 +33,7 @@
 
 # Compressie
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain
 </IfModule>
 
 # Portretfoto niet als zoekresultaat-thumbnail of in Google Afbeeldingen

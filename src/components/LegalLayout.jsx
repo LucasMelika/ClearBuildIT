@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import Seo from './Seo.jsx';
 
 const ACCENT = '#0B7E40';
 const PAPER = '#F6F2E8';
 const INK = '#1A1815';
 
-export default function LegalLayout({ title, accentWord, docLabel, docNumber, sections, pageTitle }) {
+export default function LegalLayout({ title, accentWord, docLabel, docNumber, sections, pageTitle, path, description }) {
   const [active, setActive] = useState(sections[0]?.id);
   const [progress, setProgress] = useState(0);
 
@@ -42,8 +43,8 @@ export default function LegalLayout({ title, accentWord, docLabel, docNumber, se
 
   return (
     <>
+      <Seo title={pageTitle} description={description} path={path} />
       <Helmet>
-        <title>{pageTitle}</title>
         <style>{`
           .tc-root {
             --paper: ${PAPER};
@@ -244,7 +245,7 @@ export default function LegalLayout({ title, accentWord, docLabel, docNumber, se
               {title} {accentWord && <em>{accentWord}</em>}
             </h1>
             <div className="tc-meta tc-rise tc-rise-3">
-              <div><b>Uitgever</b> ClearBuildIT, Zoetermeer</div>
+              <div><b>Uitgever</b> ClearBuildIT, KvK 89230213</div>
               <div><b>Laatst bijgewerkt</b> {today}</div>
               <div><b>Recht</b> Nederland</div>
             </div>

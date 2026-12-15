@@ -1,27 +1,38 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /.env*
-Disallow: /api/private/
 
-# Crawlers we want to prioritize
-User-agent: Googlebot
+# AI-assistenten en AI-zoekmachines expliciet welkom
+User-agent: GPTBot
 Allow: /
-Crawl-delay: 0
 
-User-agent: Bingbot
+User-agent: OAI-SearchBot
 Allow: /
-Crawl-delay: 1
 
-# Block low-quality crawlers
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# SEO-scrapers zonder nut voor bezoekers
 User-agent: AhrefsBot
 User-agent: SemrushBot
 User-agent: MJ12bot
 Disallow: /
 
-# Sitemaps
 Sitemap: https://clearbuild-it.nl/sitemap.xml
-
-# Crawl delay (in seconds)
-Crawl-delay: 1
-

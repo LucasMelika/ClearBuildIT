@@ -25,7 +25,8 @@ const translations = {
         contact: 'Contact',
         email: 'E-mail',
         whatsapp: 'WhatsApp',
-        location: 'Basis',
+        location: 'Werkgebied',
+        locationValue: 'Heel Nederland',
         hours: 'Uren',
         hoursValue: 'Ma–Vr · 09:00–18:00',
         quoteTitlePre: 'Vrijblijvende ',
@@ -37,7 +38,7 @@ const translations = {
       langLabel: 'Taal',
     },
     hero: {
-      eyebrow: 'Maatwerk websites · Zoetermeer',
+      eyebrow: 'Maatwerk websites · heel Nederland',
       titleLine1: 'Online de aandacht',
       titleLine2: 'die je vak verdient.',
       intro:
@@ -50,7 +51,7 @@ const translations = {
         greet: 'Aangenaam',
         name: 'Lucas Melika',
         role: 'Oprichter · designer & developer',
-        place: 'Zoetermeer · werkt door heel NL',
+        place: 'Werkt door heel Nederland',
         link: 'Lees mijn verhaal',
       },
       promises: [
@@ -60,7 +61,7 @@ const translations = {
         { k: 'Één maker', v: 'Direct contact, geen accountmanager' },
       ],
       emblem: {
-        location: 'Zoetermeer · NL',
+        location: 'Heel Nederland',
         statusOpen: 'Nu bereikbaar',
         statusClosed: 'Buiten kantoortijd · app gerust',
       },
@@ -97,7 +98,7 @@ const translations = {
       quote: 'Een ontwerp tot leven zien komen. Dat gevoel wordt nooit gewoon.',
       p1: 'Ik heb altijd een passie gehad voor ontwerpen, en vooral voor het tot leven brengen ervan. Het moment dat een idee op papier verandert in iets dat écht werkt, iets dat mensen kunnen aanklikken en gebruiken, geeft me elke keer weer een enorm goed gevoel.',
       p2: 'Die skill wil ik delen. Want als ik daarmee andere mensen blij kan maken, is dat het mooiste wat er is. Daarom ben ik ClearBuildIT begonnen: om bedrijven te helpen hun online zichtbaarheid beter neer te zetten, op een professionele manier, zodat ze in hun vakgebied de aandacht krijgen die ze verdienen.',
-      p3: 'Je werkt dus direct met mij, van het eerste gesprek tot de livegang. Gevestigd in Zoetermeer, met klanten door heel Nederland.',
+      p3: 'Je werkt dus direct met mij, van het eerste gesprek tot de livegang. Voor bedrijven in heel Nederland.',
       signature: 'Lucas Melika',
       signatureRole: 'Oprichter ClearBuildIT',
       doLabel: 'Wel doen',
@@ -121,7 +122,7 @@ const translations = {
       ],
       factsLabel: 'In het kort',
       facts: [
-        { k: 'Basis', v: 'Zoetermeer, Nederland' },
+        { k: 'Werkgebied', v: 'Heel Nederland' },
         { k: 'Sinds', v: '2025' },
         { k: 'Ervaring', v: '8 jaar design & development' },
         { k: 'Werkwijze', v: 'Één aanspreekpunt, van schets tot deploy' },
@@ -160,8 +161,6 @@ const translations = {
         'Je ontvangt een vaste prijs per fase, jij beslist',
       ],
       meta: {
-        location: 'Adres',
-        locationValue: 'Industrieweg 14, 2712 LB Zoetermeer',
         hours: 'Uren',
         hoursValue: 'Ma–Vr · 09:00–18:00',
         response: 'Respons',
@@ -320,7 +319,8 @@ const translations = {
         contact: 'Contact',
         email: 'Email',
         whatsapp: 'WhatsApp',
-        location: 'Based',
+        location: 'Area',
+        locationValue: 'Across the Netherlands',
         hours: 'Hours',
         hoursValue: 'Mon–Fri · 09:00–18:00',
         quoteTitlePre: 'Free ',
@@ -332,7 +332,7 @@ const translations = {
       langLabel: 'Language',
     },
     hero: {
-      eyebrow: 'Custom websites · Zoetermeer, NL',
+      eyebrow: 'Custom websites · across the Netherlands',
       titleLine1: 'Online, the attention',
       titleLine2: 'your craft deserves.',
       intro:
@@ -345,7 +345,7 @@ const translations = {
         greet: 'Nice to meet you',
         name: 'Lucas Melika',
         role: 'Founder · designer & developer',
-        place: 'Zoetermeer · clients across NL',
+        place: 'Working across the Netherlands',
         link: 'Read my story',
       },
       promises: [
@@ -355,7 +355,7 @@ const translations = {
         { k: 'One maker', v: 'Direct contact, no account manager' },
       ],
       emblem: {
-        location: 'Zoetermeer · NL',
+        location: 'Across the Netherlands',
         statusOpen: 'Available now',
         statusClosed: 'Outside office hours · message anyway',
       },
@@ -392,7 +392,7 @@ const translations = {
       quote: 'Watching a design come to life. That feeling never gets old.',
       p1: 'I have always had a passion for design, and above all for bringing it to life. The moment an idea on paper turns into something that really works, something people can click and use, gives me a huge sense of satisfaction, every single time.',
       p2: 'I want to share that skill. If I can make other people happy with it, that is the best thing there is. That is why I started ClearBuildIT: to help businesses present their online visibility better, in a professional way, so they get the attention they deserve in their field.',
-      p3: 'So you work directly with me, from the first conversation to launch. Based in Zoetermeer, with clients across the Netherlands.',
+      p3: 'So you work directly with me, from the first conversation to launch. For businesses across the Netherlands.',
       signature: 'Lucas Melika',
       signatureRole: 'Founder, ClearBuildIT',
       doLabel: 'I do',
@@ -416,7 +416,7 @@ const translations = {
       ],
       factsLabel: 'In short',
       facts: [
-        { k: 'Based', v: 'Zoetermeer, Netherlands' },
+        { k: 'Area', v: 'Across the Netherlands' },
         { k: 'Since', v: '2025' },
         { k: 'Experience', v: '8 years design & development' },
         { k: 'Approach', v: 'One point of contact, sketch to deploy' },
@@ -454,8 +454,6 @@ const translations = {
         'You receive a fixed price per phase, you decide',
       ],
       meta: {
-        location: 'Address',
-        locationValue: 'Industrieweg 14, 2712 LB Zoetermeer',
         hours: 'Hours',
         hoursValue: 'Mon–Fri · 09:00–18:00',
         response: 'Response',
