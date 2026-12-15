@@ -45,6 +45,7 @@ try {
 }
 for (const [file, html] of rendered) {
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, `<!DOCTYPE html>\n${html}`);
+  // Keep content visible without JS: drop the attribute that enables scroll-in effects.
+  writeFileSync(file, `<!DOCTYPE html>\n${html.replace(/(<html[^>]*?) data-js=""/, '$1')}`);
 }
 console.log(`prerender: ${rendered.length - 1}/${ROUTES.length} pagina's + 404.html als statische HTML in dist/`);

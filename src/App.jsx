@@ -34,7 +34,8 @@ import ContentPage from './pages/ContentPage.jsx';
 import Werk from './pages/Werk.jsx';
 import OverMij from './pages/OverMij.jsx';
 import Faq from './pages/Faq.jsx';
-import CityPage, { CityDirectory } from './pages/CityPage.jsx';
+import CityPage from './pages/CityPage.jsx';
+import WebsitePage from './pages/WebsitePage.jsx';
 import { I18nProvider } from './i18n.jsx';
 
 function App() {
@@ -45,7 +46,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/website-laten-maken" element={<ContentPage pageKey="websites" after={{ werkgebied: <CityDirectory /> }} />} />
+        <Route path="/website-laten-maken" element={<WebsitePage />} />
         <Route path="/website-laten-maken/:slug" element={<CityPage />} />
         <Route path="/webdesign-en-branding" element={<ContentPage pageKey="branding" />} />
         <Route path="/apps-en-software" element={<ContentPage pageKey="software" />} />

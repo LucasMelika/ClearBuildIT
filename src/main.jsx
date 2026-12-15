@@ -41,6 +41,9 @@ document.querySelectorAll([
   'head > script[type="application/ld+json"]',
 ].join(',')).forEach((el) => el.remove());
 
+// Scroll-in effects only apply once JS runs; prerender strips this attribute again.
+document.documentElement.setAttribute('data-js', '');
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(

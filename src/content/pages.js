@@ -70,7 +70,7 @@ export const PAGES = {
       ],
       faq: WEBSITES_FAQ_EN,
     },
-    related: ['branding', 'werk', 'werkwijze'],
+    related: ['branding', 'software', 'werkwijze'],
   },
 
   branding: {
