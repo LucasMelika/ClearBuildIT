@@ -170,7 +170,7 @@ export default function ClientSlider() {
         .cb-client.is-soon { border-style: dashed; border-color: color-mix(in oklab, var(--cb-green) 45%, transparent); }
         .cb-client.is-soon .cb-mark { opacity: 0.6; }
         .cb-client.is-soon img { opacity: 0.9; max-width: 196px; margin-top: 14px; }
-        .cb-client img { mix-blend-mode: multiply; max-height: 54px; max-width: 220px; width: auto; height: auto; display: block; }
+        .cb-client img { mix-blend-mode: multiply; max-height: 68px; max-width: 210px; width: auto; height: auto; display: block; }
         .cb-client .cut { fill: var(--tile); }
         .cb-client .cut-stroke { stroke: var(--tile); }
 

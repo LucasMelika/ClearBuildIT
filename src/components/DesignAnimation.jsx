@@ -2,13 +2,17 @@ import { useEffect, useRef } from 'react';
 import { useI18n } from '../i18n.jsx';
 
 /*
- * One continuous loop: a cursor designs a site in an editor, publishes it, types the
- * address and the scene zooms out to the live site on a laptop and a phone.
- * Timings are percentages of one loop, so cursor and canvas stay in sync.
- * The design part keeps its original pace: S() maps its 12-second timings onto the 18-second loop.
+ * One continuous loop: a cursor designs a site in an editor, writes the code, publishes it,
+ * types the address and the scene zooms out to the live site on a laptop and a phone.
+ * Keyframes are percentages of one loop; times below are seconds, converted by P().
  */
-const LOOP = 18;
-const S = (p) => Math.round((p * 12) / LOOP * 100) / 100;
+const LOOP = 21;
+const P = (sec) => Math.round((sec / LOOP) * 10000) / 100;
+const CODE_IN = 8.6; // code panel slides in after the design is done
+const SHIFT = 2.6; // everything from "Publiceer" onwards starts this much later than before
+const D = (p) => P(p * 0.12); // design timings, written as % of the original 12 s loop
+const DS = (p) => P(p * 0.12 + SHIFT); // publish timings, same scale, after the code scene
+const F = (p) => P(p * 0.18 + SHIFT); // finale timings, written as % of the former 18 s loop
 
 // Cursor path: [percent, x, y, opacity] in SVG units (tip of the arrow).
 const PATH = [
@@ -27,18 +31,23 @@ const PATH = [
     [58, 100, 492], [62, 430, 652],
     [66, 28, 330], [67, 28, 330],
     [69, 300, 262], [70, 300, 262],
-    [74, 1110, 24], [76, 1110, 24],
-  ].map(([p, x, y]) => [S(p), x, y, 1]),
-  [53.5, 560, 26, 1], [54.5, 560, 26, 1],
-  [58, 650, 26, 1], [59, 650, 26, 1],
-  [62, 780, 300, 1], [63.5, 800, 320, 0],
+  ].map(([p, x, y]) => [D(p), x, y, 1]),
+  [P(9.0), 930, 300, 1], [P(9.7), 990, 380, 1], [P(10.4), 1040, 470, 1], [P(10.9), 1040, 470, 1],
+  [DS(74), 1110, 24, 1], [DS(76), 1110, 24, 1],
+  [F(53.5), 560, 26, 1], [F(54.5), 560, 26, 1],
+  [F(58), 650, 26, 1], [F(59), 650, 26, 1],
+  [F(62), 780, 300, 1], [F(63.5), 800, 320, 0],
   [98, 640, 420, 0], [100, 640, 420, 1],
 ];
-const CLICKS = [...[5, 17, 20, 42.5, 45.5, 48.5, 66.5, 69.5, 75].map(S), 54, 58.6];
+const CLICKS = [...[5, 17, 20, 42.5, 45.5, 48.5, 66.5, 69.5].map(D), P(9.05), DS(75), F(54), F(58.6)];
 // Active tool indicator offset (frame tool = 0, text = 56, image = 112).
-const TOOL = [[0, 0], [16.5, 0], [17, 56], [30, 56], [30.5, 0], [48, 0], [48.5, 112], [57, 112], [57.5, 0]].map(([p, y]) => [S(p), y]).concat([[100, 0]]);
+const TOOL = [[0, 0], [16.5, 0], [17, 56], [30, 56], [30.5, 0], [48, 0], [48.5, 112], [57, 112], [57.5, 0]].map(([p, y]) => [D(p), y]).concat([[100, 0]]);
 // Where the editor window lands inside the laptop screen.
 const ZOOM = 'translate(70px,96px) scale(.66)';
+const CODE_LINES = [
+  [0, 180], [24, 250], [24, 140], [48, 300], [48, 210], [24, 90],
+  [0, 120], [24, 260], [48, 190], [48, 280], [24, 150], [0, 70],
+];
 
 const kf = (name, stops) => `@keyframes ${name}{${stops.map(([p, css]) => `${p}%{${css}}`).join('')}}`;
 // Grows from nothing (transform) between a and b, holds, fades out at the end of the loop.
@@ -62,38 +71,41 @@ const KEYFRAMES = [
     [c - 0.1, 'opacity:0;transform:scale(.3)'], [c, 'opacity:.9;transform:scale(.4)'], [c + 1.6, 'opacity:0;transform:scale(1.7)'],
   ]), [100, 'opacity:0;transform:scale(.3)']]),
   kf('cba-tool', TOOL.map(([p, y]) => [p, `transform:translateY(${y}px)`])),
-  draw('cba-nav-sel', S(8), S(13), 'scaleX(0)'),
-  windowed('cba-nav-sel-o', S(7.5), S(15)),
-  fade('cba-nav', S(13), S(15)),
-  draw('cba-t1', S(20), S(24), 'scaleX(0)'),
-  draw('cba-t2', S(24), S(29), 'scaleX(0)'),
-  windowed('cba-title-sel', S(19.5), S(30)),
-  fade('cba-t2-green', S(69.5), S(70.5)),
-  draw('cba-para', S(31), S(34), 'scaleX(0)'),
-  draw('cba-btn', S(36), S(39), 'scale(0)'),
-  windowed('cba-btn-sel', S(36), S(47)),
-  fade('cba-btn-fill', S(45.5), S(46.5)),
-  draw('cba-img', S(51), S(56), 'scale(0)'),
-  fade('cba-img-in', S(56), S(58)),
-  windowed('cba-img-sel', S(51), S(58.5)),
-  draw('cba-card1', S(58), S(62), 'scale(0)'),
-  fade('cba-card1-in', S(62), S(63)),
-  fade('cba-card2', S(62), S(63.5), 'translateY(14px)'),
-  fade('cba-card3', S(63.5), S(65), 'translateY(14px)'),
-  windowed('cba-card-sel', S(58), S(63)),
-  kf('cba-publish', [[0, 'opacity:1;transform:none'], [S(74.8), 'opacity:1;transform:none'], [S(75.3), 'opacity:1;transform:scale(.93)'], [S(76), 'opacity:1;transform:none'], [S(77), 'opacity:1'], [S(78), 'opacity:0'], [97.5, 'opacity:0'], [100, 'opacity:1']]),
-  fade('cba-live', S(77), S(78), 'scale(.85)'),
-  kf('cba-deploy', [[0, 'transform:scaleX(0);opacity:1'], [S(75), 'transform:scaleX(0);opacity:1'], [S(78), 'transform:scaleX(1);opacity:1'], [S(80), 'transform:scaleX(1);opacity:0'], [100, 'transform:scaleX(0);opacity:0']]),
+  draw('cba-nav-sel', D(8), D(13), 'scaleX(0)'),
+  windowed('cba-nav-sel-o', D(7.5), D(15)),
+  fade('cba-nav', D(13), D(15)),
+  draw('cba-t1', D(20), D(24), 'scaleX(0)'),
+  draw('cba-t2', D(24), D(29), 'scaleX(0)'),
+  windowed('cba-title-sel', D(19.5), D(30)),
+  fade('cba-t2-green', D(69.5), D(70.5)),
+  draw('cba-para', D(31), D(34), 'scaleX(0)'),
+  draw('cba-btn', D(36), D(39), 'scale(0)'),
+  windowed('cba-btn-sel', D(36), D(47)),
+  fade('cba-btn-fill', D(45.5), D(46.5)),
+  draw('cba-img', D(51), D(56), 'scale(0)'),
+  fade('cba-img-in', D(56), D(58)),
+  windowed('cba-img-sel', D(51), D(58.5)),
+  draw('cba-card1', D(58), D(62), 'scale(0)'),
+  fade('cba-card1-in', D(62), D(63)),
+  fade('cba-card2', D(62), D(63.5), 'translateY(14px)'),
+  fade('cba-card3', D(63.5), D(65), 'translateY(14px)'),
+  windowed('cba-card-sel', D(58), D(63)),
+  kf('cba-publish', [[0, 'opacity:1;transform:none'], [DS(74.8), 'opacity:1;transform:none'], [DS(75.3), 'opacity:1;transform:scale(.93)'], [DS(76), 'opacity:1;transform:none'], [DS(77), 'opacity:1'], [DS(78), 'opacity:0'], [97.5, 'opacity:0'], [100, 'opacity:1']]),
+  fade('cba-live', DS(77), DS(78), 'scale(.85)'),
+  kf('cba-deploy', [[0, 'transform:scaleX(0);opacity:1'], [DS(75), 'transform:scaleX(0);opacity:1'], [DS(78), 'transform:scaleX(1);opacity:1'], [DS(80), 'transform:scaleX(1);opacity:0'], [100, 'transform:scaleX(0);opacity:0']]),
   // Finale: type the address, load the live site, zoom out to laptop and phone.
-  until('cba-doc', 53.8, 54.3),
-  draw('cba-url', 54.5, 58, 'scaleX(0)'),
-  windowed('cba-url-focus', 54, 59),
-  kf('cba-load', [[0, 'transform:scaleX(0);opacity:1'], [58.6, 'transform:scaleX(0);opacity:1'], [60.6, 'transform:scaleX(1);opacity:1'], [61.6, 'transform:scaleX(1);opacity:0'], [100, 'transform:scaleX(0);opacity:0']]),
-  until('cba-chrome', 59, 61),
-  kf('cba-zoom', [[0, 'transform:none;opacity:1'], [62, 'transform:none;opacity:1'], [68, `transform:${ZOOM};opacity:1`], [93, `transform:${ZOOM};opacity:1`], [97, `transform:${ZOOM};opacity:0`], [97.5, 'transform:none;opacity:0'], [100, 'transform:none;opacity:1']]),
-  fade('cba-laptop', 63, 67, 'scale(1.04)'),
-  fade('cba-phone', 66, 71, 'translateY(60px)'),
-  fade('cba-live-badge', 69, 71.5, 'translateY(16px) scale(.9)'),
+  until('cba-doc', F(53.8), F(54.3)),
+  draw('cba-url', F(54.5), F(58), 'scaleX(0)'),
+  windowed('cba-url-focus', F(54), F(59)),
+  kf('cba-load', [[0, 'transform:scaleX(0);opacity:1'], [F(58.6), 'transform:scaleX(0);opacity:1'], [F(60.6), 'transform:scaleX(1);opacity:1'], [F(61.6), 'transform:scaleX(1);opacity:0'], [100, 'transform:scaleX(0);opacity:0']]),
+  until('cba-chrome', F(59), F(61)),
+  kf('cba-zoom', [[0, 'transform:none;opacity:1'], [F(62), 'transform:none;opacity:1'], [F(68), `transform:${ZOOM};opacity:1`], [93, `transform:${ZOOM};opacity:1`], [97, `transform:${ZOOM};opacity:0`], [97.5, 'transform:none;opacity:0'], [100, 'transform:none;opacity:1']]),
+  fade('cba-laptop', F(63), F(67), 'scale(1.04)'),
+  fade('cba-phone', F(66), F(71), 'translateY(60px)'),
+  fade('cba-live-badge', F(69), F(71.5), 'translateY(16px) scale(.9)'),
+  // Code scene between design and publish.
+  kf('cba-code', [[0, 'opacity:0;transform:translateX(40px)'], [P(CODE_IN), 'opacity:0;transform:translateX(40px)'], [P(9.1), 'opacity:1;transform:none'], [P(10.9), 'opacity:1;transform:none'], [P(11.35), 'opacity:0;transform:translateX(40px)'], [100, 'opacity:0;transform:translateX(40px)']]),
+  kf('cba-line', [[0, 'transform:scaleX(0)'], [P(9.1), 'transform:scaleX(0)'], [P(10.5), 'transform:scaleX(1)'], [P(11.35), 'transform:scaleX(1)'], [100, 'transform:scaleX(0)']]),
 ].join('\n');
 
 const ANIMS = {
@@ -106,6 +118,7 @@ const ANIMS = {
   publish: 'cba-publish', live: 'cba-live', deploy: 'cba-deploy',
   doc: 'cba-doc', url: 'cba-url', urlFocus: 'cba-url-focus', load: 'cba-load', chrome: 'cba-chrome',
   zoom: 'cba-zoom', laptop: 'cba-laptop', phone: 'cba-phone', liveBadge: 'cba-live-badge',
+  code: 'cba-code', line: 'cba-line',
 };
 const a = (key, extra = '') => ({ animationName: ANIMS[key], ...(extra && { animationTimingFunction: extra }) });
 
@@ -148,8 +161,8 @@ export default function DesignAnimation() {
         }
         @keyframes cba-float { from { transform: translateY(0); } to { transform: translateY(-8px); } }
         @keyframes cba-shadow {
-          0%, 62% { box-shadow: 0 40px 80px -40px rgba(26,24,21,0.55), 0 0 0 1px rgba(26,24,21,0.08); }
-          66%, 97.5% { box-shadow: 0 40px 80px -40px rgba(26,24,21,0), 0 0 0 1px rgba(26,24,21,0); }
+          0%, ${F(62)}% { box-shadow: 0 40px 80px -40px rgba(26,24,21,0.55), 0 0 0 1px rgba(26,24,21,0.08); }
+          ${F(66)}%, 97.5% { box-shadow: 0 40px 80px -40px rgba(26,24,21,0), 0 0 0 1px rgba(26,24,21,0); }
           100% { box-shadow: 0 40px 80px -40px rgba(26,24,21,0.55), 0 0 0 1px rgba(26,24,21,0.08); }
         }
         .cb-anim .cba-pulse { animation: cba-pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -304,6 +317,25 @@ export default function DesignAnimation() {
             ))}
             <Sel x={100} y={492} w={330} h={160} anim="cardSel" />
 
+            {/* code: the design turned into code */}
+            <g className="cba-el cba-hide-still" style={a('code')}>
+              <rect x="690" y="110" width="470" height="540" rx="16" fill="var(--cb-ink)" />
+              <circle cx="716" cy="136" r="4.5" fill="var(--cb-paper)" fillOpacity="0.25" />
+              <circle cx="732" cy="136" r="4.5" fill="var(--cb-paper)" fillOpacity="0.25" />
+              <text x="756" y="141" fontSize="13" fill="var(--cb-paper)" fillOpacity="0.55">Home.jsx</text>
+              {CODE_LINES.map(([indent, w], i) => (
+                <g key={i}>
+                  <text x="716" y={190 + i * 36} fontSize="11" fill="var(--cb-paper)" fillOpacity="0.25">{String(i + 1).padStart(2, '0')}</text>
+                  <rect
+                    className="cba-el"
+                    x={750 + indent} y={181 + i * 36} width={w} height="11" rx="5.5"
+                    fill={i % 3 === 1 ? 'var(--cb-green-soft)' : 'var(--cb-paper)'}
+                    fillOpacity={i % 3 === 1 ? 0.9 : 0.32}
+                    style={{ ...a('line', 'steps(8, end)'), transformBox: 'fill-box', transformOrigin: 'left center', animationDelay: `${i * 0.11}s` }}
+                  />
+                </g>
+              ))}
+            </g>
             </g>
 
             {/* phone: the same site, mobile */}

@@ -140,7 +140,7 @@ export function LogoStack({ logos }) {
         <div className={`vs-card ${i % 2 ? 'vs-float-2' : 'vs-float'}`} style={{ height: 104, display: 'grid', placeItems: 'center', padding: '0 20px', background: i === 1 ? 'var(--cb-paper-2)' : 'var(--cb-paper)' }}>
           {l.word
             ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontWeight: 800, fontSize: 15 }}><img src={l.src} alt="" style={{ height: 38, mixBlendMode: 'multiply' }} />{l.word}</span>
-            : l.src ? <img src={l.src} alt="" style={{ maxHeight: 40, maxWidth: '100%', mixBlendMode: 'multiply' }} /> : <span style={{ fontWeight: 800, fontSize: 22 }}>{l.name.toUpperCase()}</span>}
+            : l.src ? <img src={l.src} alt="" style={{ maxHeight: l.tall ? 80 : 52, maxWidth: '100%', mixBlendMode: 'multiply' }} /> : <span style={{ fontWeight: 800, fontSize: 22 }}>{l.name.toUpperCase()}</span>}
         </div>
         </div>
       ))}

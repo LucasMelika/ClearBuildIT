@@ -8,20 +8,8 @@ import { CITIES } from '../content/cities.js';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../utils/seoSchemas.js';
 import { useI18n, whatsappLink, mailLink } from '../i18n.jsx';
 import { Link } from 'react-router-dom';
-import asnMark from '../assets/asn-beeldmerk.png';
-import raffaLogo from '../assets/clients/raffa.png';
-import yougoLogo from '../assets/clients/yougo24.png';
-import aehLogo from '../assets/clients/aeh.png';
-import veluwsekantLogo from '../assets/clients/veluwsekant.png';
+import { LOGOS } from '../content/logos.js';
 
-const LOGOS = [
-  { name: 'Autosleutel Snel', src: asnMark, word: 'AUTOSLEUTEL SNEL' },
-  { name: 'Raffa Personal Training', src: raffaLogo },
-  { name: 'YouGo24', src: yougoLogo },
-  { name: 'Oduree' },
-  { name: 'Auto Elektronica Haaglanden', src: aehLogo },
-  { name: 'Garage Veluwsekant', src: veluwsekantLogo },
-];
 
 const COPY = {
   nl: {

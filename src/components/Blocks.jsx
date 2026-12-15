@@ -132,7 +132,8 @@ export function BlockStyles() {
       /* logos wall */
       .bk-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
       .bk-logos li { height: 96px; border-radius: 18px; background: var(--cb-paper-2); border: 1px solid var(--rule); display: grid; place-items: center; padding: 0 20px; }
-      .bk-logos img { max-height: 42px; max-width: 100%; mix-blend-mode: multiply; }
+      .bk-logos img { max-height: 46px; max-width: 100%; mix-blend-mode: multiply; }
+      .bk-logos img.tall { max-height: 72px; }
       .bk-logos .w { font-weight: 800; font-size: 24px; letter-spacing: 0.01em; }
       .bk-logos .mw { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; line-height: 1; letter-spacing: -0.01em; }
       .bk-logos .mw img { max-height: 44px; }
@@ -341,7 +342,7 @@ export function LogoWall({ logos }) {
         <li key={l.name}>
           {l.word
             ? <span className="mw"><img src={l.src} alt="" loading="lazy" />{l.word}</span>
-            : l.src ? <img src={l.src} alt={l.name} loading="lazy" /> : <span className="w">{l.name.toUpperCase()}</span>}
+            : l.src ? <img src={l.src} alt={l.name} loading="lazy" className={l.tall ? 'tall' : undefined} /> : <span className="w">{l.name.toUpperCase()}</span>}
         </li>
       ))}
     </ul>

@@ -32,6 +32,7 @@ function Cases({ lang, t }) {
         .wk-case.is-soon { border-style: dashed; border-color: color-mix(in oklab, var(--cb-green) 45%, transparent); }
         .wk-top { height: 150px; display: grid; place-items: center; background: var(--cb-paper-2); position: relative; padding: 0 28px; }
         .wk-top img { max-height: 54px; max-width: 70%; mix-blend-mode: multiply; }
+        .wk-top img.tall { max-height: 110px; }
         .wk-top .mw { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; }
         .wk-top .mw img { max-height: 50px; }
         .wk-top .w { font-weight: 800; font-size: 32px; }
@@ -56,7 +57,7 @@ function Cases({ lang, t }) {
                 <article className={`wk-case${w.soon ? ' is-soon' : ''}`}>
                   <div className="wk-top">
                     {logo?.word ? <span className="mw"><img src={logo.src} alt="" />{logo.word}</span>
-                      : logo?.src ? <img src={logo.src} alt="" /> : <span className="w">{w.name.toUpperCase()}</span>}
+                      : logo?.src ? <img src={logo.src} alt="" className={logo.tall ? 'tall' : undefined} /> : <span className="w">{w.name.toUpperCase()}</span>}
                     {w.soon ? <span className="wk-flag soon">{t.soon}</span> : w.key === 'autosleutelsnel-be' ? <span className="wk-flag">BE</span> : w.key === 'autosleutelsnel' ? <span className="wk-flag">NL</span> : null}
                   </div>
                   <div className="wk-body">
