@@ -1,13 +1,15 @@
 import { Helmet } from 'react-helmet-async';
 import { BUSINESS, canonicalUrl } from '../seo/site.js';
+import { useI18n } from '../i18n.jsx';
 
 /** Per-page head: title, description, canonical, social tags and structured data. */
 export default function Seo({ title, description, path, image = BUSINESS.image, noindex = false, jsonLd }) {
+  const { lang } = useI18n();
   const url = canonicalUrl(path);
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   return (
     <Helmet>
-      <html lang="nl" />
+      <html lang={lang} />
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large'} />

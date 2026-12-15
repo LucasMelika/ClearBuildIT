@@ -29,8 +29,17 @@ if (import.meta.env.VITE_SENTRY_DSN) {
 // Google Analytics: only after the visitor accepted analytics cookies
 initAnalyticsIfConsented();
 
-// Prerendered pages ship their own head tags; Helmet re-adds them, so drop the static copies first.
-document.querySelectorAll('head [data-rh]').forEach((el) => el.remove());
+// Prerendered pages ship their own head tags. Helmet adds its own copies on mount and does not
+// adopt existing ones, so remove the static SEO tags first to keep exactly one of each.
+document.querySelectorAll([
+  'head > title',
+  'head > meta[name="description"]',
+  'head > meta[name="robots"]',
+  'head > link[rel="canonical"]',
+  'head > meta[property^="og:"]',
+  'head > meta[name^="twitter:"]',
+  'head > script[type="application/ld+json"]',
+].join(',')).forEach((el) => el.remove());
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
