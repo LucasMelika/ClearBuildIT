@@ -11,7 +11,11 @@ export const translations = {
     nav: {
       items: [
         { label: 'Werk', href: '/werk' },
-        { label: 'Diensten', href: '/website-laten-maken' },
+        { label: 'Diensten', href: '/website-laten-maken', children: [
+          { label: 'Website laten maken', href: '/website-laten-maken' },
+          { label: 'Webdesign en branding', href: '/webdesign-en-branding' },
+          { label: 'Apps en software', href: '/apps-en-software' },
+        ] },
         { label: 'Werkwijze', href: '/werkwijze' },
         { label: 'Over mij', href: '/over-mij' },
         { label: 'FAQ', href: '/veelgestelde-vragen' },
@@ -141,7 +145,7 @@ export const translations = {
       items: [
         { title: 'Bedrijfswebsites', desc: 'Maatwerk websites met eigen ontwerp, snelle laadtijden en volledige controle over content. Geen templates, geen page builders. Pixel-perfect gebouwd rond jouw merk.', cta: 'Lees meer', href: '/website-laten-maken' },
         { title: 'Design & branding', desc: 'Van moodboard tot design systeem. Ontwerpen die passen bij je merk, verkopen, en er over vijf jaar nog steeds fris uitzien. Optioneel als losse fase.', cta: 'Lees meer', href: '/webdesign-en-branding' },
-        { title: 'Maatwerk software', desc: 'Klantportalen, dashboards, interne tools of complete SaaS-platformen. Ik bouw ook software, maar alleen als scope en fit kloppen. Vraag naar de mogelijkheden.', cta: 'Lees meer', href: '/maatwerk-software' },
+        { title: 'Apps en software', desc: 'Mobiele apps voor iOS en Android, webapplicaties zoals klantportalen en dashboards, en AI-koppelingen die werk automatiseren. Op aanvraag, als scope en fit kloppen.', cta: 'Lees meer', href: '/apps-en-software' },
       ],
     },
     offerte: {
@@ -219,7 +223,7 @@ export const translations = {
         { question: 'Regel je ook hosting?', answer: 'Ja. Hosting loopt via Strato: snel, veilig en betaalbaar. Setup, domein, SSL-certificaat, monitoring en backups zijn standaard onderdeel.' },
         { question: 'Kan ik de website zelf aanpassen?', answer: 'Ja. Standaard bouw ik met een gebruiksvriendelijk CMS (bijvoorbeeld Sanity of Payload) zodat je zelf teksten, foto\'s en pagina\'s kan bewerken zonder code aan te raken. Training krijg je erbij.' },
         { question: 'Is mijn website snel en mobielvriendelijk?', answer: 'Ja. Core Web Vitals in het groen is de standaard, niet extra. Mobile-first ontworpen vanaf de eerste wireframe. De helft van je bezoekers komt binnen op mobiel, daar wordt op ontworpen en getest.' },
-        { question: 'Bouw je ook maatwerk software?', answer: 'Ja, maar alleen op aanvraag. Denk aan klantportalen, dashboards, interne tools of SaaS-platformen. Websites zijn mijn primaire specialisme; softwareprojecten neem ik alleen aan als scope en fit kloppen.' },
+        { question: 'Bouw je ook apps en software?', answer: 'Ja, op aanvraag. Mobiele apps voor iOS en Android, webapplicaties zoals klantportalen, dashboards en interne tools, en AI-koppelingen die terugkerend werk automatiseren. Websites zijn mijn specialisme; apps en software neem ik aan als scope en fit kloppen.' },
       ],
     },
     form: {
@@ -228,7 +232,7 @@ export const translations = {
       company: 'Bedrijf',
       companyPlaceholder: 'Je bedrijfsnaam (optioneel)',
       projectType: 'Wat heb je nodig?',
-      projectTypes: ['Bedrijfswebsite', 'One-pager', 'Redesign van bestaande site', 'Maatwerk software', 'Anders / weet ik nog niet'],
+      projectTypes: ['Bedrijfswebsite', 'One-pager', 'Redesign van bestaande site', 'App of maatwerk software', 'Anders / weet ik nog niet'],
       message: 'Je aanvraag',
       messagePlaceholder: 'Vertel kort over je bedrijf, wat je nu hebt (of niet), en wat je met de website wil bereiken.',
       channelLabel: 'Verstuur via',
@@ -267,7 +271,7 @@ export const translations = {
       services: [
         { label: 'Website laten maken', href: '/website-laten-maken' },
         { label: 'Webdesign en branding', href: '/webdesign-en-branding' },
-        { label: 'Maatwerk software', href: '/maatwerk-software' },
+        { label: 'Apps en software', href: '/apps-en-software' },
         { label: 'Werk', href: '/werk' },
       ],
       colCities: 'Steden',
@@ -319,7 +323,11 @@ export const translations = {
     nav: {
       items: [
         { label: 'Work', href: '/werk' },
-        { label: 'Services', href: '/website-laten-maken' },
+        { label: 'Services', href: '/website-laten-maken', children: [
+          { label: 'Website design', href: '/website-laten-maken' },
+          { label: 'Web design and branding', href: '/webdesign-en-branding' },
+          { label: 'Apps and software', href: '/apps-en-software' },
+        ] },
         { label: 'Process', href: '/werkwijze' },
         { label: 'About', href: '/over-mij' },
         { label: 'FAQ', href: '/veelgestelde-vragen' },
@@ -448,7 +456,7 @@ export const translations = {
       items: [
         { title: 'Business websites', desc: 'Custom websites with bespoke design, fast load times and full content control. No templates, no page builders. Pixel-perfect around your brand.', cta: 'Read more', href: '/website-laten-maken' },
         { title: 'Design & branding', desc: 'From moodboard to design system. Designs that fit your brand, sell, and still look fresh five years from now. Optional as a standalone phase.', cta: 'Read more', href: '/webdesign-en-branding' },
-        { title: 'Custom software', desc: 'Customer portals, dashboards, internal tools or full SaaS platforms. I do build software, but only when scope and fit are right. Ask about the possibilities.', cta: 'Read more', href: '/maatwerk-software' },
+        { title: 'Apps and software', desc: 'Mobile apps for iOS and Android, web applications such as portals and dashboards, and AI integrations that automate work. On request, when scope and fit are right.', cta: 'Read more', href: '/apps-en-software' },
       ],
     },
     offerte: {
@@ -526,7 +534,7 @@ export const translations = {
         { question: 'Do you handle hosting?', answer: 'Yes. Hosting runs through Strato: fast, secure and affordable. Setup, domain, SSL certificate, monitoring and backups are standard.' },
         { question: 'Can I update the website myself?', answer: 'Yes. By default I build with a friendly CMS (like Sanity or Payload) so you can edit copy, images and pages without touching code. Training is included.' },
         { question: 'Will my site be fast and mobile-friendly?', answer: 'Yes. Core Web Vitals in the green is standard, not extra. Mobile-first from the first wireframe. Half your visitors arrive on mobile, and that is designed and tested for.' },
-        { question: 'Do you build custom software too?', answer: 'Yes, but on request only. Think customer portals, dashboards, internal tools or SaaS platforms. Websites are my primary specialism; I only take on software projects when scope and fit are right.' },
+        { question: 'Do you also build apps and software?', answer: 'Yes, on request. Mobile apps for iOS and Android, web applications such as portals, dashboards and internal tools, and AI integrations that automate recurring work. Websites are my specialty; apps and software I take on when scope and fit are right.' },
       ],
     },
     form: {
@@ -535,7 +543,7 @@ export const translations = {
       company: 'Company',
       companyPlaceholder: 'Your company name (optional)',
       projectType: 'What do you need?',
-      projectTypes: ['Business website', 'One-pager', 'Redesign of existing site', 'Custom software', 'Other / not sure yet'],
+      projectTypes: ['Business website', 'One-pager', 'Redesign of existing site', 'App or custom software', 'Other / not sure yet'],
       message: 'Your request',
       messagePlaceholder: 'Tell me briefly about your business, what you have now (or not), and what you want the website to achieve.',
       channelLabel: 'Send via',
@@ -574,7 +582,7 @@ export const translations = {
       services: [
         { label: 'Website design', href: '/website-laten-maken' },
         { label: 'Web design and branding', href: '/webdesign-en-branding' },
-        { label: 'Custom software', href: '/maatwerk-software' },
+        { label: 'Apps and software', href: '/apps-en-software' },
         { label: 'Work', href: '/werk' },
       ],
       colCities: 'Cities',

@@ -1,6 +1,6 @@
 # ClearBuildIT
 
-> ClearBuildIT ontwerpt en bouwt maatwerk websites voor bedrijven in heel Nederland. Eigenaar en vast aanspreekpunt is Lucas Melika. Websites zijn snel, goed vindbaar in Google, zelf te beheren en worden zonder templates gebouwd, met een vaste prijs per fase. Maatwerk software op aanvraag.
+> ClearBuildIT ontwerpt en bouwt maatwerk websites voor bedrijven in heel Nederland. Eigenaar en vast aanspreekpunt is Lucas Melika. Websites zijn snel, goed vindbaar in Google, zelf te beheren en worden zonder templates gebouwd, met een vaste prijs per fase. Mobiele apps, webapplicaties en AI-koppelingen op aanvraag.
 
 - Opgericht: 2025
 - KvK: 89230213
@@ -14,7 +14,7 @@
 
 - [Website laten maken](https://clearbuild-it.nl/website-laten-maken): maatwerk bedrijfswebsites met eigen ontwerp, CMS en SEO-basis
 - [Webdesign en branding](https://clearbuild-it.nl/webdesign-en-branding): moodboard, wireframes, ontwerp en design systeem, ook los te boeken
-- [Maatwerk software](https://clearbuild-it.nl/maatwerk-software): klantportalen, dashboards en interne tools, op aanvraag
+- [Apps en software](https://clearbuild-it.nl/apps-en-software): mobiele apps voor iOS en Android, webapplicaties (klantportalen, dashboards, interne tools) en AI-koppelingen, op aanvraag
 
 ## Werk
 

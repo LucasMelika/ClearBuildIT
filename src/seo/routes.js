@@ -9,7 +9,7 @@ export const ROUTES = [
   page('/', 1.0),
   page('/website-laten-maken', 0.9),
   page('/webdesign-en-branding', 0.8),
-  page('/maatwerk-software', 0.8),
+  page('/apps-en-software', 0.8),
   page('/werk', 0.7),
   page('/werkwijze', 0.7),
   page('/over-mij', 0.6),

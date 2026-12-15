@@ -55,7 +55,7 @@ test('routes are unique, absolute and without trailing slash', () => {
 
 test('routes cover the fixed pages and all cities', () => {
   const paths = new Set(ROUTES.map((r) => r.path));
-  for (const p of ['/', '/website-laten-maken', '/webdesign-en-branding', '/maatwerk-software', '/werk', '/werkwijze', '/over-mij', '/veelgestelde-vragen', '/privacybeleid', '/algemene-voorwaarden', '/cookie-beleid']) {
+  for (const p of ['/', '/website-laten-maken', '/webdesign-en-branding', '/apps-en-software', '/werk', '/werkwijze', '/over-mij', '/veelgestelde-vragen', '/privacybeleid', '/algemene-voorwaarden', '/cookie-beleid']) {
     assert.ok(paths.has(p), p);
   }
   for (const c of CITIES) assert.ok(paths.has(`/website-laten-maken/${c.slug}`), c.slug);

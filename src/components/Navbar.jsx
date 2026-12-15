@@ -90,6 +90,27 @@ export default function Navbar() {
           transform: scaleX(0); transform-origin: left; transition: transform 240ms cubic-bezier(.2,.7,.2,1);
         }
         .cb-nav-link:hover, .cb-nav-link.active { color: var(--ink); }
+        .cb-nav-group { position: relative; }
+        .cb-nav-sub {
+          position: absolute; top: calc(100% + 14px); left: -18px; min-width: 240px;
+          display: grid; gap: 2px; padding: 8px;
+          background: var(--paper); border: 1px solid var(--rule); border-radius: 16px;
+          box-shadow: 0 24px 48px -24px rgba(26,24,21,0.35);
+          opacity: 0; visibility: hidden; transform: translateY(-4px);
+          transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
+        }
+        .cb-nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+        .cb-nav-group:hover .cb-nav-sub, .cb-nav-group:focus-within .cb-nav-sub {
+          opacity: 1; visibility: visible; transform: none; transition: opacity 160ms ease, transform 160ms ease;
+        }
+        .cb-nav-sub a {
+          display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none;
+          font-family: 'Geist', system-ui, sans-serif; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink);
+        }
+        .cb-nav-sub a:hover, .cb-nav-sub a.active { background: var(--cb-paper-2); color: var(--accent); }
+        .cb-nav-sub a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+        @media (prefers-reduced-motion: reduce) { .cb-nav-sub { transition: none; } }
+
         .cb-nav-link:hover::after, .cb-nav-link.active::after { transform: scaleX(1); }
 
         .cb-nav-right { display: flex; align-items: center; gap: 10px; justify-self: end; }
@@ -263,11 +284,25 @@ export default function Navbar() {
           </Link>
 
           <nav className="cb-nav-links" aria-label="Primary">
-            {primary.map((item) => (
-              <Link key={item.label} to={item.href} className={`cb-nav-link ${isActive(item.href) ? 'active' : ''}`} aria-current={isActive(item.href) ? 'page' : undefined}>
-                {item.label}
-              </Link>
-            ))}
+            {primary.map((item) => {
+              const active = isActive(item.href) || item.children?.some((c) => isActive(c.href));
+              const link = (
+                <Link to={item.href} className={`cb-nav-link ${active ? 'active' : ''}`} aria-current={pathname === item.href ? 'page' : undefined}>
+                  {item.label}
+                </Link>
+              );
+              if (!item.children) return <span key={item.label}>{link}</span>;
+              return (
+                <div key={item.label} className="cb-nav-group">
+                  {link}
+                  <div className="cb-nav-sub">
+                    {item.children.map((c) => (
+                      <Link key={c.href} to={c.href} className={isActive(c.href) ? 'active' : ''}>{c.label}</Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </nav>
 
           <Link to={OFFERTE} className="cb-nav-cta">
@@ -301,13 +336,13 @@ export default function Navbar() {
 
             <div className="cb-drawer-label">{T.nav.drawer.navigation}</div>
             <ul className="cb-drawer-links">
-              {primary.map((item) => (
-                <li key={item.label}>
-                  <Link to={item.href} onClick={close} className={isActive(item.href) ? 'active' : ''}>
-                    <span>{item.label}</span>
+              {primary.map((item) => (item.children ? item.children : [item]).map((c) => (
+                <li key={c.href}>
+                  <Link to={c.href} onClick={close} className={isActive(c.href) ? 'active' : ''}>
+                    <span>{c.label}</span>
                   </Link>
                 </li>
-              ))}
+              )))}
             </ul>
 
             <div className="cb-drawer-label">{T.nav.drawer.contact}</div>
