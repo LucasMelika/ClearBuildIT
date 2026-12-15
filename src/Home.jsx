@@ -209,99 +209,19 @@ export default function Home() {
         .cb-rise-4 { animation-delay: 360ms; }
         .cb-rise-5 { animation-delay: 500ms; }
 
-        /* ─────────────────────────── 02 over mij ─────────────────────────── */
-        .cb-about-grid {
-          display: grid; grid-template-columns: 320px 1fr; gap: 80px; align-items: start;
-        }
-        @media (max-width: 960px) { .cb-about-grid { grid-template-columns: 1fr; gap: 40px; } }
-        .cb-about-aside { position: sticky; top: 110px; }
-        @media (max-width: 960px) { .cb-about-aside { position: static; max-width: 380px; } }
-        .cb-about-photo { margin: 36px 0 0; }
-        .cb-about-photo img {
-          display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%;
-          border-radius: 20px; background: var(--cb-ink);
-          box-shadow: 0 30px 60px -34px rgba(26,24,21,0.55);
-        }
-        .cb-about-quote {
-          font-size: clamp(28px, 3vw, 40px);
-          line-height: 1.15; margin: 0;
-          font-style: italic; font-weight: 300;
-          font-variation-settings: "opsz" 144, "SOFT" 100;
-          color: var(--ink);
-        }
-        .cb-about-quote::before { content: "“"; color: var(--accent); }
-        .cb-about-quote::after { content: "”"; color: var(--accent); }
-        .cb-about-sign { margin-top: 28px; display: grid; gap: 4px; }
-        .cb-about-sign .n {
-          font-family: 'Fraunces', 'Times New Roman', serif;
-          font-style: italic; font-weight: 400; font-size: 24px;
-          font-variation-settings: "opsz" 72, "SOFT" 100;
-          letter-spacing: -0.01em;
-        }
-        .cb-about-sign .r { color: var(--muted); }
-
+        /* over mij (kort) */
         .cb-about-copy p {
           font-size: 18px; line-height: 1.7;
           color: rgba(26,24,21,0.8);
           letter-spacing: -0.005em;
           margin: 0 0 22px; max-width: 58ch;
         }
-        .cb-about-principles {
-          margin-top: 40px; padding-top: 36px;
-          border-top: 1px solid var(--rule);
-          display: grid; gap: 28px; grid-template-columns: 1fr 1fr;
-        }
-        @media (max-width: 640px) { .cb-about-principles { grid-template-columns: 1fr; } }
-        .cb-about-pcol-label {
-          color: var(--muted); margin-bottom: 12px;
-          display: flex; align-items: center; gap: 10px;
-        }
-        .cb-about-pcol-label::before { content: ""; width: 14px; height: 1px; background: var(--ink); opacity: .4; }
-        .cb-about-pcol ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-        .cb-about-pcol li {
-          font-size: 15px; line-height: 1.5; letter-spacing: -0.005em;
-          color: rgba(26,24,21,0.78);
-          padding-left: 18px; position: relative;
-        }
-        .cb-about-pcol--do li::before { content: "+"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 600; }
-        .cb-about-pcol--dont li::before { content: "×"; position: absolute; left: 0; top: 0; color: rgba(26,24,21,0.4); font-weight: 600; }
-
-        .cb-about-exp { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--rule); }
-        .cb-about-exp ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 26px; }
-        .cb-about-exp li { position: relative; padding-left: 26px; }
-        .cb-about-exp li::before {
-          content: ""; position: absolute; left: 0; top: 7px;
-          width: 9px; height: 9px; border-radius: 50%;
-          border: 1.5px solid var(--ink); opacity: .45;
-        }
-        .cb-about-exp li.is-current::before { background: var(--accent); border-color: var(--accent); opacity: 1; }
-        .cb-about-exp li:not(:last-child)::after {
-          content: ""; position: absolute; left: 4px; top: 22px; bottom: -22px;
-          width: 1px; background: var(--rule);
-        }
-        .cb-about-exp-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
-        .cb-about-exp-role { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
-        .cb-about-exp-period { color: var(--muted); white-space: nowrap; }
-        .cb-about-exp-org { margin-top: 3px; font-size: 15px; color: rgba(26,24,21,0.78); }
-        .cb-about-exp-org .t { color: var(--muted); }
-        .cb-about-exp-desc { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(26,24,21,0.72); max-width: 58ch; }
-
-        .cb-about-facts {
-          margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--rule);
-          display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end;
-        }
-        @media (max-width: 760px) { .cb-about-facts { grid-template-columns: 1fr; } }
-        .cb-about-facts dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; }
-        @media (max-width: 520px) { .cb-about-facts dl { grid-template-columns: 1fr; } }
-        .cb-about-facts dt { color: var(--muted); margin-bottom: 3px; }
-        .cb-about-facts dd { margin: 0; font-size: 15px; color: var(--ink); }
-        .cb-about-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; grid-column: 1 / -1; }
-        .cb-about-tags span {
-          font-family: 'Geist Mono', ui-monospace, monospace;
-          font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
-          padding: 5px 11px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink);
-        }
-
+        .cb-about-compact { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; align-items: center; }
+        @media (max-width: 960px) { .cb-about-compact { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+        .cb-about-pic { position: relative; margin: 0; max-width: 440px; }
+        .cb-about-pic img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 28px; background: var(--ink); box-shadow: 0 40px 80px -40px rgba(26,24,21,0.55); }
+        .cb-about-pic figcaption { position: absolute; left: 16px; right: 16px; bottom: 18px; padding: 16px 20px; border-radius: 18px; background: var(--paper); border: 1px solid var(--rule);
+          font-style: italic; font-weight: 300; font-size: 19px; line-height: 1.3; box-shadow: 0 24px 48px -28px rgba(26,24,21,0.5); }
         /* ─────────────────────────── 03 diensten ─────────────────────────── */
         .cb-serv { border-top: 1px solid var(--rule); }
         .cb-serv-row {
@@ -446,24 +366,6 @@ export default function Home() {
         .cb-proc-foot-text { color: var(--muted); line-height: 1.8; }
         .cb-more-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
-        /* ─────────────────────────── 06 waarom ─────────────────────────── */
-        .cb-why-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--rule); }
-        @media (max-width: 760px) { .cb-why-grid { grid-template-columns: 1fr; } }
-        .cb-why-item {
-          padding: 36px 48px 36px 0; border-bottom: 1px solid var(--rule);
-          display: grid; grid-template-columns: 22px 1fr; gap: 20px; align-items: start;
-        }
-        .cb-why-item:nth-child(even) { padding-left: 48px; border-left: 1px solid var(--rule); }
-        @media (max-width: 760px) {
-          .cb-why-item, .cb-why-item:nth-child(even) { padding: 28px 0; border-left: none; }
-        }
-        .cb-why-mark { width: 22px; height: 22px; border: 1px solid var(--accent); border-radius: 6px; position: relative; margin-top: 2px; }
-        .cb-why-mark::before, .cb-why-mark::after { content: ""; position: absolute; background: var(--accent); }
-        .cb-why-mark::before { left: 5px; right: 5px; top: 10px; height: 1px; }
-        .cb-why-mark::after { top: 5px; bottom: 5px; left: 10px; width: 1px; }
-        .cb-why-title { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; margin: 0 0 8px; }
-        .cb-why-desc { font-size: 15px; line-height: 1.6; color: rgba(26,24,21,0.68); letter-spacing: -0.005em; margin: 0; }
-
         @media (prefers-reduced-motion: reduce) {
           .cb-rise { animation: none; }
           .cb-eyebrow .dot, .cb-avail .dot { animation: none; }
@@ -471,7 +373,7 @@ export default function Home() {
         }
       `}</style>
 
-      {/* 01 · Hero */}
+      {/* Hero */}
       <section id="hero" className="cb-hero cb-grain">
         <div className="cb-wrap">
           <div className="cb-hero-grid">
@@ -522,90 +424,8 @@ export default function Home() {
       {/* Klanten · logo slider */}
       <ClientSlider />
 
-      {/* 02 · Over mij */}
-      <section id="over" className="cb-sec cb-sec-paper cb-grain scroll-mt-16 md:scroll-mt-20">
-        <div className="cb-sec-wrap">
-          <div className="cb-sec-head">
-            <div>
-              <h2 className="cb-sec-title cb-serif">
-                {T.about.titleLine1}<br />
-                <em>{T.about.titleLine2}</em>
-              </h2>
-              <p className="cb-sec-lede">{T.about.lede}</p>
-            </div>
-          </div>
-
-          <div className="cb-about-grid">
-            <aside className="cb-about-aside">
-              <p className="cb-about-quote cb-serif">{T.about.quote}</p>
-              <div className="cb-about-sign">
-                <span className="n">{T.about.signature}</span>
-                <span className="r cb-mono">{T.about.signatureRole}</span>
-              </div>
-              <figure className="cb-about-photo">
-                <img src={lucasPhoto} alt={T.hero.card.name} loading="lazy" width="480" height="640" />
-              </figure>
-            </aside>
-
-            <div className="cb-about-copy">
-              <p>{T.about.p1}</p>
-              <p>{T.about.p2}</p>
-              <p>{T.about.p3}</p>
-
-              <div className="cb-about-principles">
-                <div className="cb-about-pcol cb-about-pcol--do">
-                  <div className="cb-about-pcol-label cb-mono">{T.about.doLabel}</div>
-                  <ul>{T.about.doItems.map((it) => <li key={it}>{it}</li>)}</ul>
-                </div>
-                <div className="cb-about-pcol cb-about-pcol--dont">
-                  <div className="cb-about-pcol-label cb-mono">{T.about.dontLabel}</div>
-                  <ul>{T.about.dontItems.map((it) => <li key={it}>{it}</li>)}</ul>
-                </div>
-              </div>
-
-              <div className="cb-about-exp">
-                <div className="cb-about-pcol-label cb-mono">{T.about.expLabel}</div>
-                <ol>
-                  {T.about.experience.map((e) => (
-                    <li key={`${e.org}-${e.period}`} className={e.current ? 'is-current' : undefined}>
-                      <div className="cb-about-exp-head">
-                        <span className="cb-about-exp-role">{e.role}</span>
-                        <span className="cb-about-exp-period cb-mono">{e.period}</span>
-                      </div>
-                      <div className="cb-about-exp-org">{e.org} <span className="t">· {e.type}</span></div>
-                      <p className="cb-about-exp-desc">{e.desc}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="cb-about-facts">
-                <div>
-                  <div className="cb-about-pcol-label cb-mono">{T.about.factsLabel}</div>
-                  <dl>
-                    {T.about.facts.map((f) => (
-                      <div key={f.k}>
-                        <dt className="cb-mono">{f.k}</dt>
-                        <dd>{f.v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="cb-about-tags">
-                    {T.about.tags.map((t) => <span key={t}>{t}</span>)}
-                  </div>
-                </div>
-                <div className="cb-more-row">
-                  <Link to="/over-mij" className="cb-btn cb-btn-ghost">{T.about.more}</Link>
-                  <a href="#offerte" className="cb-btn cb-btn-primary">{T.about.cta}<span className="arr">→</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 03 · Diensten */}
-      <section id="diensten" className="cb-sec cb-sec-tint cb-grain scroll-mt-16 md:scroll-mt-20">
+      {/* Diensten */}
+      <section id="diensten" className="cb-sec cb-sec-paper cb-grain scroll-mt-16 md:scroll-mt-20">
         <div className="cb-sec-wrap">
           <div className="cb-sec-head">
             <div>
@@ -629,7 +449,72 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04 · Offerte */}
+      {/* Over mij, kort: het hele verhaal staat op /over-mij */}
+      <section id="over" className="cb-sec cb-sec-tint cb-grain scroll-mt-16 md:scroll-mt-20">
+        <div className="cb-sec-wrap">
+          <div className="cb-about-compact">
+            <figure className="cb-about-pic">
+              <img src={lucasPhoto} alt={T.hero.card.name} loading="lazy" width="480" height="640" />
+              <figcaption className="cb-serif">“{T.about.quote}”</figcaption>
+            </figure>
+            <div>
+              <h2 className="cb-sec-title cb-serif">
+                {T.about.titleLine1}<br />
+                <em>{T.about.titleLine2}</em>
+              </h2>
+              <p className="cb-sec-lede">{T.about.lede}</p>
+              <div className="cb-about-copy" style={{ marginTop: 28 }}>
+                <p>{T.about.p1}</p>
+                <p>{T.about.p3}</p>
+              </div>
+              <div className="cb-more-row" style={{ marginTop: 8 }}>
+                <Link to="/over-mij" className="cb-btn cb-btn-ghost">{T.about.more}</Link>
+                <a href="#offerte" className="cb-btn cb-btn-primary">{T.about.cta}<span className="arr">→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Werkwijze */}
+      <section id="proces" className="cb-sec cb-sec-paper cb-grain scroll-mt-16 md:scroll-mt-20">
+        <div className="cb-sec-wrap">
+          <div className="cb-sec-head">
+            <div>
+              <h2 className="cb-sec-title cb-serif">
+                {T.process.titleLine1}<br />
+                <em>{T.process.titleLine2}</em>
+              </h2>
+              <p className="cb-sec-lede">{T.process.lede}</p>
+            </div>
+          </div>
+
+          <div className="cb-proc-grid">
+            {T.process.steps.map((step) => (
+              <div className="cb-proc-step" key={step.num}>
+                <div className="cb-proc-num">{step.num}</div>
+                <h3 className="cb-proc-title">{step.title}</h3>
+                <p className="cb-proc-desc">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="cb-proc-foot">
+            <div className="cb-proc-foot-text cb-mono">
+              {T.process.footTextL1}<br />
+              {T.process.footTextL2}
+            </div>
+            <div className="cb-more-row">
+              <Link to="/werkwijze" className="cb-btn cb-btn-ghost">{T.process.more}</Link>
+              <a href="#offerte" className="cb-btn cb-btn-primary">
+                {T.process.footCta}<span className="arr">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Offerte */}
       <span id="contact" aria-hidden="true" />
       <section id="offerte" className="cb-sec cb-sec-ink cb-grain cb-offerte scroll-mt-16 md:scroll-mt-20" style={{ overflow: 'hidden' }}>
         <div className="cb-sec-wrap">
@@ -692,74 +577,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05 · Proces */}
-      <section id="proces" className="cb-sec cb-sec-paper cb-grain scroll-mt-16 md:scroll-mt-20">
-        <div className="cb-sec-wrap">
-          <div className="cb-sec-head">
-            <div>
-              <h2 className="cb-sec-title cb-serif">
-                {T.process.titleLine1}<br />
-                <em>{T.process.titleLine2}</em>
-              </h2>
-              <p className="cb-sec-lede">{T.process.lede}</p>
-            </div>
-          </div>
-
-          <div className="cb-proc-grid">
-            {T.process.steps.map((step) => (
-              <div className="cb-proc-step" key={step.num}>
-                <div className="cb-proc-num">{step.num}</div>
-                <h3 className="cb-proc-title">{step.title}</h3>
-                <p className="cb-proc-desc">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="cb-proc-foot">
-            <div className="cb-proc-foot-text cb-mono">
-              {T.process.footTextL1}<br />
-              {T.process.footTextL2}
-            </div>
-            <div className="cb-more-row">
-              <Link to="/werkwijze" className="cb-btn cb-btn-ghost">{T.process.more}</Link>
-              <a href="#offerte" className="cb-btn cb-btn-primary">
-                {T.process.footCta}<span className="arr">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 06 · Waarom */}
-      <section id="features" className="cb-sec cb-sec-tint cb-grain scroll-mt-16 md:scroll-mt-20">
-        <div className="cb-sec-wrap">
-          <div className="cb-sec-head">
-            <div>
-              <h2 className="cb-sec-title cb-serif">
-                {T.features.titleLine1}<br />
-                <em>{T.features.titleLine2}</em>
-              </h2>
-              <p className="cb-sec-lede">{T.features.lede}</p>
-            </div>
-          </div>
-
-          <div className="cb-why-grid">
-            {T.features.items.map((f) => (
-              <div className="cb-why-item" key={f.title}>
-                <span className="cb-why-mark" aria-hidden="true" />
-                <div>
-                  <h3 className="cb-why-title">{f.title}</h3>
-                  <p className="cb-why-desc">{f.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 07 · FAQ */}
+      {/* Vragen: de belangrijkste, de rest op /veelgestelde-vragen */}
       <section id="faq" className="scroll-mt-16 md:scroll-mt-20">
-        <FAQSection />
+        <FAQSection limit={4} />
       </section>
     </main>
     </>

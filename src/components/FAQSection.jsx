@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useI18n } from '../i18n.jsx';
 
-export default function FAQSection() {
+export default function FAQSection({ limit }) {
   const { T } = useI18n();
-  const faqs = T.faq.items;
+  const faqs = limit ? T.faq.items.slice(0, limit) : T.faq.items;
   const [open, setOpen] = useState(null);
 
   return (

@@ -141,7 +141,7 @@ export const translations = {
       titleLine1: 'Drie diensten,',
       titleLine2: 'één specialisme.',
       lede:
-        'Alles wat je nodig hebt om online te verschijnen zoals je bedrijf verdient. Ontwerp, bouw, hosting en onderhoud. Eén aanspreekpunt, één maker. Softwareprojecten alleen op aanvraag.',
+        'Alles wat je nodig hebt om online te verschijnen zoals je bedrijf verdient. Ontwerp, bouw, hosting en onderhoud. Eén aanspreekpunt, één maker. Apps en software op aanvraag.',
       items: [
         { title: 'Bedrijfswebsites', desc: 'Maatwerk websites met eigen ontwerp, snelle laadtijden en volledige controle over content. Geen templates, geen page builders. Pixel-perfect gebouwd rond jouw merk.', cta: 'Lees meer', href: '/website-laten-maken' },
         { title: 'Design & branding', desc: 'Van moodboard tot design systeem. Ontwerpen die passen bij je merk, verkopen, en er over vijf jaar nog steeds fris uitzien. Optioneel als losse fase.', cta: 'Lees meer', href: '/webdesign-en-branding' },
@@ -452,7 +452,7 @@ export const translations = {
       sectionLabel: 'Services',
       titleLine1: 'Three services,',
       titleLine2: 'one specialism.',
-      lede: 'Everything you need to show up online the way your business deserves. Design, build, hosting and maintenance. One point of contact, one maker. Software projects on request.',
+      lede: 'Everything you need to show up online the way your business deserves. Design, build, hosting and maintenance. One point of contact, one maker. Apps and software on request.',
       items: [
         { title: 'Business websites', desc: 'Custom websites with bespoke design, fast load times and full content control. No templates, no page builders. Pixel-perfect around your brand.', cta: 'Read more', href: '/website-laten-maken' },
         { title: 'Design & branding', desc: 'From moodboard to design system. Designs that fit your brand, sell, and still look fresh five years from now. Optional as a standalone phase.', cta: 'Read more', href: '/webdesign-en-branding' },
