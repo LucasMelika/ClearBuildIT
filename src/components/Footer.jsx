@@ -1,6 +1,6 @@
 import React from 'react';
 import logo from '../assets/logoTrans.png';
-import { useI18n } from '../i18n.jsx';
+import { useI18n, CONTACT, whatsappLink } from '../i18n.jsx';
 
 export default function Footer() {
   const { T } = useI18n();
@@ -198,12 +198,12 @@ export default function Footer() {
               <h3>{T.footer.colOffice}</h3>
               <div className="cb-foot-meta-row">
                 <div>
-                  <span className="k">{T.footer.officeLoc}</span>
-                  <span>{T.footer.officeLocVal}</span>
+                  <span className="k">{T.footer.officeMail}</span>
+                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
                 </div>
                 <div>
-                  <span className="k">{T.footer.officeMail}</span>
-                  <a href="mailto:clearbuildit@gmail.com">clearbuildit@gmail.com</a>
+                  <span className="k">{T.footer.officeWa}</span>
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">{CONTACT.whatsappDisplay}</a>
                 </div>
                 <div>
                   <span className="k">{T.footer.officeHours}</span>
@@ -215,11 +215,7 @@ export default function Footer() {
 
           <div className="cb-foot-bottom">
             <div>© {year} ClearBuildIT {T.footer.copyright}</div>
-            <div className="made">
-              <span className="pin" />
-              {T.footer.made}
-            </div>
-            <div>v1.0 · MMXXIV</div>
+            <div>v2.0 · MMXXVI</div>
           </div>
         </div>
       </footer>
