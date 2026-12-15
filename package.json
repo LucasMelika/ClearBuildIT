@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "sitemap": "node scripts/sitemap.mjs",
+    "prebuild": "node scripts/sitemap.mjs",
     "build": "vite build",
+    "test": "node --test 'scripts/*.test.mjs'",
     "preview": "vite preview",
     "mail:test": "node server/sendTest.js",
     "mail:inbox": "node server/readInbox.js"
