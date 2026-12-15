@@ -1,45 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://clearbuildit.nl</loc>
-    <lastmod>2026-02-25</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://clearbuild-it.nl/</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://clearbuildit.nl/demo/saas</loc>
-    <lastmod>2026-02-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://clearbuildit.nl/demo/webapp</loc>
-    <lastmod>2026-02-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://clearbuildit.nl/demo/mobile</loc>
-    <lastmod>2026-02-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://clearbuildit.nl/privacybeleid</loc>
-    <lastmod>2026-02-25</lastmod>
+    <loc>https://clearbuild-it.nl/privacybeleid</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://clearbuildit.nl/algemene-voorwaarden</loc>
-    <lastmod>2026-02-25</lastmod>
+    <loc>https://clearbuild-it.nl/algemene-voorwaarden</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://clearbuildit.nl/cookie-beleid</loc>
-    <lastmod>2026-02-25</lastmod>
+    <loc>https://clearbuild-it.nl/cookie-beleid</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.3</priority>
   </url>
 </urlset>

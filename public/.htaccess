@@ -1,0 +1,37 @@
+# HTTPS afdwingen + SPA routing (relatief, werkt ook in submap)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Alles naar https
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # SPA: alle routes naar index.html
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . index.html [L]
+</IfModule>
+
+# Caching voor statische assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Compressie
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Portretfoto niet als zoekresultaat-thumbnail of in Google Afbeeldingen
+<IfModule mod_headers.c>
+  <FilesMatch "^lucas.*\.(png|jpe?g|webp)$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>

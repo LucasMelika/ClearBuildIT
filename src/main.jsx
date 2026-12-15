@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import * as Sentry from "@sentry/react";
 import { BrowserTracing } from "@sentry/tracing";
-import ReactGA from 'react-ga4';
+import { initAnalyticsIfConsented } from './utils/analytics.js';
 import App from './App.jsx';
 import './styles/index.css';
 
@@ -26,10 +26,8 @@ if (import.meta.env.VITE_SENTRY_DSN) {
   });
 }
 
-// Initialize Google Analytics
-if (import.meta.env.VITE_GOOGLE_ANALYTICS_ID) {
-  ReactGA.initialize(import.meta.env.VITE_GOOGLE_ANALYTICS_ID);
-}
+// Google Analytics: only after the visitor accepted analytics cookies
+initAnalyticsIfConsented();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 

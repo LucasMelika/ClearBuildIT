@@ -105,7 +105,7 @@ export default function Footer() {
           transition: all 240ms ease;
         }
         .cb-foot-col a:hover { color: var(--paper); }
-        .cb-foot-col a:hover::before { transform: translateX(0); opacity: 1; color: #7DE39B; }
+        .cb-foot-col a:hover::before { transform: translateX(0); opacity: 1; color: var(--cb-green-soft); }
 
         .cb-foot-meta-row {
           display: grid; gap: 14px;
@@ -122,7 +122,7 @@ export default function Footer() {
           color: rgba(246,242,232,0.45);
         }
         .cb-foot-meta-row a { color: var(--paper); }
-        .cb-foot-meta-row a:hover { color: #7DE39B; }
+        .cb-foot-meta-row a:hover { color: var(--cb-green-soft); }
 
         .cb-foot-logomark {
           padding: 48px 0 24px;
@@ -151,8 +151,8 @@ export default function Footer() {
         }
         .cb-foot-bottom .made .pin {
           width: 6px; height: 6px; border-radius: 50%;
-          background: #7DE39B;
-          box-shadow: 0 0 0 3px rgba(125,227,155,0.2);
+          background: var(--cb-green-soft);
+          box-shadow: 0 0 0 3px color-mix(in oklab, var(--cb-green-soft) 20%, transparent);
         }
       `}</style>
 

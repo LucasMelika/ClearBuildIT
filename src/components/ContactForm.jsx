@@ -1,139 +1,80 @@
-import React, { useState, useEffect } from 'react';
-import emailjs from '@emailjs/browser';
-import { useI18n } from '../i18n.jsx';
+import { useState } from 'react';
+import { useI18n, CONTACT, whatsappLink, mailLink } from '../i18n.jsx';
+
+export const WhatsAppIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+);
+
+export const MailIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3.5 7l8.5 6 8.5-6" />
+  </svg>
+);
 
 export default function ContactForm() {
-  const { lang, T } = useI18n();
-  // Initialize EmailJS
-  useEffect(() => {
-    emailjs.init('UyBa5BYAsKerwsq3T');
-  }, []);
+  const { T } = useI18n();
 
-  const [submittedAt, setSubmittedAt] = useState(null);
+  const [channel, setChannel] = useState('whatsapp');
   const [formData, setFormData] = useState({
     name: '',
-    email: '',
-    phone: '',
+    company: '',
     projectType: T.form.projectTypes[0],
     message: '',
-    honeypot: ''
   });
-  
-  const [status, setStatus] = useState({
-    submitting: false,
-    submitted: false,
-    error: null
-  });
-
-  // Rate limiting: max 5 submissions per hour
-  const checkRateLimit = () => {
-    const now = Date.now();
-    const oneHourInMs = 60 * 60 * 1000;
-    const submissions = JSON.parse(localStorage.getItem('formSubmissions') || '[]');
-    
-    // Filter submissions from the last hour
-    const recentSubmissions = submissions.filter(timestamp => now - timestamp < oneHourInMs);
-    
-    if (recentSubmissions.length >= 5) {
-      return false; // Rate limit exceeded
-    }
-    
-    // Add current submission timestamp
-    recentSubmissions.push(now);
-    localStorage.setItem('formSubmissions', JSON.stringify(recentSubmissions));
-    return true;
-  };
+  const [error, setError] = useState(null);
+  const [opened, setOpened] = useState(null); // 'whatsapp' | 'email' | null
+  const [copied, setCopied] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const buildLines = () => {
+    const lines = [
+      T.form.waIntro,
+      '',
+      `${T.form.waName}: ${formData.name.trim()}`,
+    ];
+    if (formData.company.trim()) lines.push(`${T.form.waCompany}: ${formData.company.trim()}`);
+    lines.push(`${T.form.waType}: ${formData.projectType}`);
+    lines.push('', formData.message.trim());
+    return lines;
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus({ submitting: true, submitted: false, error: null });
+    setError(null);
 
+    if (!formData.name.trim() || !formData.message.trim()) {
+      setError(T.form.errorRequired);
+      return;
+    }
+
+    const lines = buildLines();
+
+    if (channel === 'whatsapp') {
+      window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer');
+    } else {
+      const subject = `${T.form.mailSubject} · ${formData.name.trim()}${formData.company.trim() ? ` (${formData.company.trim()})` : ''}`;
+      window.location.href = mailLink(subject, lines.join('\n'));
+    }
+    setOpened(channel);
+  };
+
+  const copyEmail = async () => {
     try {
-      // Honeypot protection - if filled, it's a bot
-      if (formData.honeypot) {
-        console.warn('Honeypot field filled - likely spam');
-        // Silently fail to confuse bots
-        setStatus({ submitting: false, submitted: true, error: null });
-        return;
-      }
-
-      if (!checkRateLimit()) {
-        setStatus({ submitting: false, submitted: false, error: T.form.errorRate });
-        return;
-      }
-
-      if (!formData.name || !formData.email || !formData.message) {
-        setStatus({ submitting: false, submitted: false, error: T.form.errorRequired });
-        return;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(formData.email)) {
-        setStatus({ submitting: false, submitted: false, error: T.form.errorEmail });
-        return;
-      }
-
-      // EmailJS credentials
-      const serviceId = 'service_sdd7yrr';
-      const templateId = 'template_jdq0i0h';
-      const publicKey = 'UyBa5BYAsKerwsq3T';
-
-      const baseParams = {
-        from_name: formData.name,
-        user_name: formData.name,
-        user_email: formData.email,
-        user_phone: formData.phone || (lang === 'en' ? 'Not provided' : 'Niet opgegeven'),
-        project_type: formData.projectType,
-        message: formData.message,
-        reply_to: formData.email
-      };
-
-      await emailjs.send(serviceId, templateId, {
-        ...baseParams,
-        to_email: 'clearbuildit@gmail.com',
-        to_name: 'ClearBuildIT',
-      }, publicKey);
-
-      await emailjs.send(serviceId, templateId, {
-        ...baseParams,
-        to_email: formData.email,
-        to_name: formData.name,
-        reply_to: 'clearbuildit@gmail.com',
-      }, publicKey);
-
-      setStatus({ submitting: false, submitted: true, error: null });
-      setSubmittedAt(new Date());
-      
-      setTimeout(() => {
-        setFormData({
-          name: '', email: '', phone: '',
-          projectType: T.form.projectTypes[0],
-          message: '', honeypot: ''
-        });
-        setStatus({ submitting: false, submitted: false, error: null });
-      }, 5000);
-
-    } catch (error) {
-      console.error('Form submission error:', error);
-      console.error('Error details:', {
-        message: error.message,
-        text: error.text,
-        status: error.status
-      });
-      setStatus({
-        submitting: false,
-        submitted: false,
-        error: `${T.form.errorGenericPre}${error.text || error.message || T.form.errorGenericFallback}${T.form.errorGenericPost}`
-      });
+      await navigator.clipboard.writeText(CONTACT.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard unavailable — link still works */
     }
   };
+
+  const isWa = channel === 'whatsapp';
 
   return (
     <>
@@ -142,6 +83,7 @@ export default function ContactForm() {
           --paper: #F6F2E8;
           --ink: #1A1815;
           --accent: #0B7E40;
+          --wa: var(--cb-green);
           --rule: rgba(26,24,21,0.18);
           --muted: rgba(26,24,21,0.78);
           font-family: 'Geist', system-ui, sans-serif;
@@ -156,13 +98,17 @@ export default function ContactForm() {
           font-size: 15px; line-height: 1.55;
         }
         .cb-form-alert--err { border-color: rgba(180,40,40,0.4); background: rgba(180,40,40,0.06); }
+        .cb-form-alert b { font-weight: 500; display: block; margin-bottom: 2px; letter-spacing: -0.005em; }
+        .cb-form-alert p { margin: 0; color: rgba(26,24,21,0.85); }
+        .cb-form-alert svg { flex-shrink: 0; margin-top: 2px; }
 
         .cb-form-success {
           position: relative;
           margin-bottom: 24px;
-          padding: 32px 28px 28px;
+          padding: 28px 24px 24px 28px;
           border: 1px solid var(--rule);
-          background: var(--paper);
+          border-radius: 18px;
+          background: rgba(11,126,64,0.05);
           overflow: hidden;
           animation: cb-success-in 600ms cubic-bezier(.2,.7,.2,1) both;
         }
@@ -183,18 +129,10 @@ export default function ContactForm() {
           font-size: 11px; font-weight: 500;
           letter-spacing: 0.14em; text-transform: uppercase;
           color: var(--muted);
-          display: flex; align-items: center; justify-content: space-between;
-          gap: 12px; margin-bottom: 16px;
+          display: flex; align-items: center; gap: 8px;
+          margin-bottom: 14px;
         }
-        .cb-form-success-meta .ts {
-          font-variant-numeric: tabular-nums;
-          color: var(--ink);
-        }
-        .cb-form-success-meta .badge {
-          display: inline-flex; align-items: center; gap: 8px;
-          color: var(--accent);
-        }
-        .cb-form-success-meta .badge .pulse {
+        .cb-form-success-meta .pulse {
           width: 6px; height: 6px; border-radius: 50%;
           background: var(--accent);
           box-shadow: 0 0 0 3px rgba(11,126,64,0.18);
@@ -203,7 +141,7 @@ export default function ContactForm() {
           font-family: 'Fraunces', 'Times New Roman', serif;
           font-weight: 400;
           font-variation-settings: "opsz" 144, "SOFT" 50;
-          font-size: 32px; line-height: 1.1;
+          font-size: 30px; line-height: 1.1;
           letter-spacing: -0.025em;
           margin: 0 0 10px;
           color: var(--ink);
@@ -219,24 +157,58 @@ export default function ContactForm() {
           color: rgba(26,24,21,0.72);
           max-width: 44ch;
         }
-        .cb-form-success-fold {
-          margin-top: 20px; padding-top: 16px;
-          border-top: 1px solid var(--rule);
-          display: flex; flex-wrap: wrap; gap: 18px;
+        .cb-form-fallback {
+          margin-top: 14px;
+          font-size: 13px; color: rgba(26,24,21,0.62);
+          display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+        }
+        .cb-form-fallback a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+        .cb-form-fallback button {
           font-family: 'Geist Mono', ui-monospace, monospace;
-          font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
-          color: var(--muted);
+          font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+          padding: 4px 9px; border-radius: 999px;
+          border: 1px solid var(--rule); background: transparent; color: var(--ink);
+          cursor: pointer;
         }
-        .cb-form-success-fold span b {
-          color: var(--ink); font-weight: 500; margin-left: 6px;
-        }
-        .cb-form-alert b { font-weight: 500; display: block; margin-bottom: 2px; letter-spacing: -0.005em; }
-        .cb-form-alert p { margin: 0; color: rgba(26,24,21,0.85); }
-        .cb-form-alert svg { flex-shrink: 0; margin-top: 2px; }
+        .cb-form-fallback button:hover { border-color: var(--ink); }
 
-        .cb-form-grid {
-          display: grid; gap: 18px;
+        /* Channel switch */
+        .cb-channel {
+          display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+          padding: 5px;
+          border: 1px solid var(--rule);
+          border-radius: 999px;
+          margin-bottom: 22px;
+          position: relative;
         }
+        .cb-channel-label {
+          font-family: 'Geist Mono', ui-monospace, monospace;
+          font-size: 11px; font-weight: 600;
+          letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--muted);
+          margin-bottom: 8px;
+        }
+        .cb-channel button {
+          display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+          padding: 12px 14px;
+          border-radius: 999px;
+          border: 1px solid transparent;
+          background: transparent;
+          color: rgba(26,24,21,0.62);
+          font-family: 'Geist', sans-serif;
+          font-size: 14px; font-weight: 500;
+          letter-spacing: -0.005em;
+          cursor: pointer;
+          transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+        }
+        .cb-channel button:hover { color: var(--ink); }
+        .cb-channel button[aria-pressed="true"] {
+          background: var(--ink); color: var(--paper);
+        }
+        .cb-channel button[aria-pressed="true"] svg { color: var(--cb-green-soft); }
+        .cb-channel button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .cb-form-grid { display: grid; gap: 18px; }
         .cb-field { display: grid; gap: 6px; }
         .cb-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         @media (max-width: 540px) { .cb-field-row { grid-template-columns: 1fr; } }
@@ -268,10 +240,7 @@ export default function ContactForm() {
           letter-spacing: -0.005em;
           transition: border-color 200ms ease;
         }
-        .cb-field textarea {
-          resize: none; min-height: 96px;
-          padding: 10px 0;
-        }
+        .cb-field textarea { resize: none; min-height: 110px; }
         .cb-field select {
           appearance: none;
           -webkit-appearance: none;
@@ -281,22 +250,17 @@ export default function ContactForm() {
           background-position: right 2px center;
           padding-right: 28px;
           cursor: pointer;
-          color: var(--ink);
         }
         .cb-field select option {
           background: #F6F2E8;
           color: #1A1815;
           font-family: 'Geist', sans-serif;
-          padding: 8px;
         }
         .cb-field input::placeholder,
         .cb-field textarea::placeholder { color: rgba(26,24,21,0.5); }
         .cb-field input:focus,
         .cb-field select:focus,
         .cb-field textarea:focus { border-bottom-color: var(--accent); }
-        .cb-field input:disabled,
-        .cb-field select:disabled,
-        .cb-field textarea:disabled { opacity: 0.5; cursor: not-allowed; }
 
         .cb-form-submit {
           margin-top: 12px;
@@ -308,132 +272,127 @@ export default function ContactForm() {
           font-size: 13px; font-weight: 600;
           letter-spacing: 0.08em; text-transform: uppercase;
           cursor: pointer;
-          transition: all 220ms ease;
+          transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
         }
-        .cb-form-submit:hover:not(:disabled) {
+        .cb-form-submit:hover {
           background: var(--accent); border-color: var(--accent);
           transform: translateY(-1px);
         }
-        .cb-form-submit:hover:not(:disabled) .arr { transform: translateX(4px); }
-        .cb-form-submit .arr { transition: transform 220ms ease; font-size: 14px; }
-        .cb-form-submit:disabled { opacity: 0.55; cursor: not-allowed; }
-        .cb-form-submit .spinner {
-          width: 14px; height: 14px; border-radius: 50%;
-          border: 1.5px solid rgba(246,242,232,0.4);
-          border-top-color: var(--paper);
-          animation: cb-spin 0.8s linear infinite;
-          display: inline-block;
+        .cb-form-submit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .cb-form-submit svg { flex-shrink: 0; }
+        .cb-form-note {
+          font-family: 'Geist Mono', ui-monospace, monospace;
+          font-size: 11px; letter-spacing: 0.04em;
+          color: var(--muted);
+          display: flex; align-items: center; gap: 8px;
+          margin-top: 4px;
         }
-        @keyframes cb-spin { to { transform: rotate(360deg); } }
+        .cb-form-note .dot {
+          width: 5px; height: 5px; border-radius: 50%;
+          background: var(--accent); flex-shrink: 0;
+        }
+        .cb-form-note .dot--wa { background: var(--wa); }
+        @media (prefers-reduced-motion: reduce) {
+          .cb-form-success, .cb-form-success::before { animation: none; transform: none; opacity: 1; }
+          .cb-form-submit:hover { transform: none; }
+        }
       `}</style>
 
       <div className="cb-form">
-        {status.submitted && (
+        {opened && (
           <div className="cb-form-success" role="status">
             <div className="cb-form-success-meta">
-              <span className="badge"><span className="pulse" />{T.form.successBadge}</span>
-              <span className="ts">
-                {(submittedAt || new Date()).toLocaleTimeString(lang === 'en' ? 'en-GB' : 'nl-NL', {
-                  hour: '2-digit', minute: '2-digit',
-                  timeZone: 'Europe/Amsterdam', hour12: false,
-                })} CET
-              </span>
+              <span className="pulse" />
+              {opened === 'whatsapp' ? T.form.successBadgeWhatsapp : T.form.successBadgeEmail}
             </div>
             <h3>{T.form.successTitlePre}<em>{T.form.successTitleEm}</em></h3>
-            <p>{T.form.successText}</p>
-            <div className="cb-form-success-fold">
-              <span>{T.form.successRef}<b>#{(submittedAt || new Date()).getTime().toString(36).toUpperCase().slice(-6)}</b></span>
-              <span>{T.form.successResp}<b>{T.form.successRespVal}</b></span>
-              <span>{T.form.successLoc}<b>{T.form.successLocVal}</b></span>
+            <p>{opened === 'whatsapp' ? T.form.successTextWhatsapp : T.form.successTextEmail}</p>
+            <div className="cb-form-fallback">
+              {opened === 'whatsapp' ? (
+                <>
+                  <span>{T.form.fallbackWhatsappPre}</span>
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">{CONTACT.whatsappDisplay}</a>
+                </>
+              ) : (
+                <>
+                  <span>{T.form.fallbackPre}</span>
+                  <a href={mailLink(T.form.mailSubject)}>{CONTACT.email}</a>
+                  <button type="button" onClick={copyEmail}>{copied ? T.form.copied : T.form.copy}</button>
+                </>
+              )}
             </div>
           </div>
         )}
 
-        {status.error && (
-          <div className="cb-form-alert cb-form-alert--err">
+        {error && (
+          <div className="cb-form-alert cb-form-alert--err" role="alert">
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#B42828">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <div>
               <b>{T.form.errorTitle}</b>
-              <p>{status.error}</p>
+              <p>{error}</p>
             </div>
           </div>
         )}
 
         <form className="cb-form-grid" onSubmit={handleSubmit}>
-          <input
-            type="text" name="honeypot"
-            value={formData.honeypot} onChange={handleChange}
-            style={{ display: 'none' }} tabIndex="-1" autoComplete="off"
-          />
+          <div>
+            <div className="cb-channel-label">{T.form.channelLabel}</div>
+            <div className="cb-channel" role="group" aria-label={T.form.channelLabel}>
+              <button type="button" aria-pressed={isWa} onClick={() => setChannel('whatsapp')}>
+                <WhatsAppIcon size={16} />{T.form.channelWhatsapp}
+              </button>
+              <button type="button" aria-pressed={!isWa} onClick={() => setChannel('email')}>
+                <MailIcon size={16} />{T.form.channelEmail}
+              </button>
+            </div>
+          </div>
 
           <div className="cb-field-row">
             <div className="cb-field">
-              <label>{T.form.name} <span className="req">*</span></label>
+              <label htmlFor="cb-name">{T.form.name} <span className="req">*</span></label>
               <input
-                type="text" name="name" required
+                id="cb-name" type="text" name="name" required autoComplete="name"
                 value={formData.name} onChange={handleChange}
-                disabled={status.submitting}
                 placeholder={T.form.namePlaceholder}
               />
             </div>
             <div className="cb-field">
-              <label>{T.form.email} <span className="req">*</span></label>
+              <label htmlFor="cb-company">{T.form.company}</label>
               <input
-                type="email" name="email" required
-                value={formData.email} onChange={handleChange}
-                disabled={status.submitting}
-                placeholder={T.form.emailPlaceholder}
+                id="cb-company" type="text" name="company" autoComplete="organization"
+                value={formData.company} onChange={handleChange}
+                placeholder={T.form.companyPlaceholder}
               />
-            </div>
-          </div>
-
-          <div className="cb-field-row">
-            <div className="cb-field">
-              <label>{T.form.phone}</label>
-              <input
-                type="tel" name="phone"
-                value={formData.phone} onChange={handleChange}
-                disabled={status.submitting}
-                placeholder={T.form.phonePlaceholder}
-              />
-            </div>
-            <div className="cb-field">
-              <label>{T.form.projectType}</label>
-              <select
-                name="projectType"
-                value={formData.projectType} onChange={handleChange}
-                disabled={status.submitting}
-              >
-                {T.form.projectTypes.map((p) => <option key={p}>{p}</option>)}
-              </select>
             </div>
           </div>
 
           <div className="cb-field">
-            <label>{T.form.message} <span className="req">*</span></label>
+            <label htmlFor="cb-type">{T.form.projectType}</label>
+            <select id="cb-type" name="projectType" value={formData.projectType} onChange={handleChange}>
+              {T.form.projectTypes.map((p) => <option key={p}>{p}</option>)}
+            </select>
+          </div>
+
+          <div className="cb-field">
+            <label htmlFor="cb-message">{T.form.message} <span className="req">*</span></label>
             <textarea
-              name="message" required rows={4}
+              id="cb-message" name="message" required rows={4}
               value={formData.message} onChange={handleChange}
-              disabled={status.submitting}
               placeholder={T.form.messagePlaceholder}
             />
           </div>
 
-          <button type="submit" disabled={status.submitting} className="cb-form-submit">
-            {status.submitting ? (
-              <>
-                <span>{T.form.submitting}</span>
-                <span className="spinner" />
-              </>
-            ) : (
-              <>
-                <span>{T.form.submit}</span>
-                <span className="arr">→</span>
-              </>
-            )}
+          <button type="submit" className="cb-form-submit">
+            <span>{isWa ? T.form.submitWhatsapp : T.form.submitEmail}</span>
+            {isWa ? <WhatsAppIcon /> : <MailIcon />}
           </button>
+
+          <div className="cb-form-note">
+            <span className={`dot ${isWa ? 'dot--wa' : ''}`} />
+            {isWa ? T.form.noteWhatsapp : T.form.noteEmail}
+          </div>
         </form>
       </div>
     </>

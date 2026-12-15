@@ -34,8 +34,20 @@
   }
 }
 
+/* Brand palette: paper, ink, green. --cb-green-soft is the same green lifted for dark backgrounds. */
+:root {
+  --cb-paper: #F6F2E8;
+  --cb-ink: #1A1815;
+  --cb-green: #0B7E40;
+  --cb-green-soft: color-mix(in oklab, #0B7E40 55%, #F6F2E8);
+  --cb-paper-2: color-mix(in oklab, #1A1815 5%, #F6F2E8);
+}
+
 /* Base tweaks */
 html { font-feature-settings: 'cv02','cv03','cv04','cv11'; }
+/* Never allow sideways scrolling (decorative pseudo-elements bleed past the viewport on mobile) */
+html, body { overflow-x: hidden; max-width: 100%; }
+html { overflow-x: clip; }
 body { @apply font-sans bg-white text-neutral-900; }
 
 /* Reusable utilities */
@@ -49,7 +61,7 @@ body { @apply font-sans bg-white text-neutral-900; }
 
 /* Gradient ring effect for card */
 .card-ring { position: relative; }
-.card-ring:before { content: ''; position: absolute; inset: 0; border-radius: 1rem; padding: 1px; background: linear-gradient(135deg,#0FA958,#065F2F); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.card-ring:before { content: ''; position: absolute; inset: 0; border-radius: 1rem; padding: 1px; background: linear-gradient(135deg,var(--cb-green),var(--cb-ink)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 
 /* Responsive heading sizes */
 .h1-hero { @apply text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight; }

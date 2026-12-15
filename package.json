@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "mail:test": "node server/sendTest.js",
+    "mail:inbox": "node server/readInbox.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -14,8 +16,11 @@
     "@heroicons/react": "^2.2.0",
     "@sentry/react": "^10.50.0",
     "@sentry/tracing": "^7.120.4",
+    "dotenv": "^17.4.2",
     "emailjs-com": "^3.2.0",
     "framer-motion": "^12.38.0",
+    "imapflow": "^1.4.6",
+    "nodemailer": "^9.0.3",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-ga4": "^3.0.1",

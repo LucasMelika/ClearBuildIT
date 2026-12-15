@@ -63,16 +63,16 @@ const SECTIONS = [
     title: 'Betaling',
     body: (
       <>
-        <p className="lbl">4.1 — Betalingstermijnen</p>
+        <p className="lbl">4.1 · Betalingstermijnen</p>
         <p>Facturen worden binnen 30 dagen na factuurdatum voldaan, tenzij schriftelijk anders overeengekomen.</p>
-        <p className="lbl">4.2 — Rente & incasso</p>
+        <p className="lbl">4.2 · Rente & incasso</p>
         <p>Bij niet-betaling hebben wij recht op:</p>
         <ul>
           <li>Wettelijke rente conform art. 6:233j Burgerlijk Wetboek (momenteel 8%)</li>
           <li>Vergoeding van incassokosten conform art. 6:94 BW</li>
           <li>Beëindiging van diensten en opschorting van toekomstige werkzaamheden</li>
         </ul>
-        <p className="lbl">4.3 — Betalingsmogelijkheden</p>
+        <p className="lbl">4.3 · Betalingsmogelijkheden</p>
         <p>Betaling geschiedt naar de rekening vermeld op de factuur, tenzij anders afgesproken.</p>
       </>
     ),
@@ -96,9 +96,9 @@ const SECTIONS = [
     title: 'Aansprakelijkheid & garanties',
     body: (
       <>
-        <p className="lbl">6.1 — Beperkte aansprakelijkheid</p>
+        <p className="lbl">6.1 · Beperkte aansprakelijkheid</p>
         <p>Onze aansprakelijkheid is beperkt tot het bedrag dat de klant heeft betaald voor de betreffende diensten, tot een maximum van € 50.000 per incident.</p>
-        <p className="lbl">6.2 — Uitgesloten aansprakelijkheid</p>
+        <p className="lbl">6.2 · Uitgesloten aansprakelijkheid</p>
         <p>ClearBuildIT is <em>niet</em> aansprakelijk voor:</p>
         <ul>
           <li>Indirecte schade (winstderving, reputatieschade, gegevensverlies)</li>
@@ -107,9 +107,9 @@ const SECTIONS = [
           <li>Downtime van derden (hosting providers, etc.)</li>
           <li>Ongewenste neveneffecten van software-updates</li>
         </ul>
-        <p className="lbl">6.3 — Garanties</p>
+        <p className="lbl">6.3 · Garanties</p>
         <p>Wij garanderen professionele uitvoering conform industriestandaarden, bug-fixes gedurende 30 dagen na oplevering, en een werking conform de overeengekomen specificaties.</p>
-        <p className="lbl">6.4 — Geen garantie voor</p>
+        <p className="lbl">6.4 · Geen garantie voor</p>
         <p>Serverbescherming tegen aanvallen, third-party services, browser-compatibiliteit met zeer oude versies, of perfecte performance in alle omstandigheden.</p>
       </>
     ),
@@ -134,14 +134,14 @@ const SECTIONS = [
     title: 'Opschorting & beëindiging',
     body: (
       <>
-        <p className="lbl">8.1 — Beëindiging door ClearBuildIT</p>
+        <p className="lbl">8.1 · Beëindiging door ClearBuildIT</p>
         <p>Wij mogen het contract opschorten of beëindigen met 14 dagen schriftelijke opzegtermijn indien:</p>
         <ul>
           <li>De klant meer dan 30 dagen achterstallig is met betaling</li>
           <li>De klant deze voorwaarden schendt</li>
           <li>De klant onrechtmatige activiteiten ondersteunt</li>
         </ul>
-        <p className="lbl">8.2 — Scope-wijzigingen</p>
+        <p className="lbl">8.2 · Scope-wijzigingen</p>
         <p>Wijzigingen in project-scope worden schriftelijk afgestemd en kunnen leiden tot aanpassing van planning en kosten.</p>
       </>
     ),
@@ -213,11 +213,11 @@ const SECTIONS = [
     body: (
       <div className="colophon">
         <div>
-          <span className="cl">E —</span>
+          <span className="cl">E ·</span>
           <a href="mailto:clearbuildit@gmail.com">clearbuildit@gmail.com</a>
         </div>
         <div>
-          <span className="cl">L —</span> Zoetermeer, Nederland
+          <span className="cl">L ·</span> Zoetermeer, Nederland
         </div>
       </div>
     ),
@@ -426,7 +426,7 @@ export default function AlgemeneVoorwaarden() {
             position: relative;
           }
           .tc-sec-body ul li::before {
-            content: "—"; position: absolute; left: 0; top: 10px;
+            content: "·"; position: absolute; left: 0; top: 10px;
             color: var(--accent); font-weight: 600;
           }
           .tc-sec-body .cl {
@@ -488,9 +488,9 @@ export default function AlgemeneVoorwaarden() {
               <em>voorwaarden</em>
             </h1>
             <div className="tc-meta tc-rise tc-rise-3">
-              <div><b>Uitgever</b> — ClearBuildIT, Zoetermeer</div>
-              <div><b>Laatst bijgewerkt</b> — {today}</div>
-              <div><b>Recht</b> — Nederland</div>
+              <div><b>Uitgever</b> · ClearBuildIT, Zoetermeer</div>
+              <div><b>Laatst bijgewerkt</b> · {today}</div>
+              <div><b>Recht</b> · Nederland</div>
             </div>
           </div>
         </header>
@@ -533,7 +533,7 @@ export default function AlgemeneVoorwaarden() {
 
           <footer className="tc-foot">
             <div>© {new Date().getFullYear()} · ClearBuildIT</div>
-            <div className="mark">— einde document</div>
+            <div className="mark">einde document</div>
             <div>Rotterdam · NL · Rechtbank</div>
           </footer>
         </div>

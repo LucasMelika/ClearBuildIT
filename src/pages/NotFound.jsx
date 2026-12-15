@@ -161,7 +161,7 @@ export default function NotFound() {
 
           <p className="nf-lede">
             Misschien een typefout in de URL, misschien een oude link. Geen
-            zorgen — we sturen je terug naar waar je wél moet zijn.
+            zorgen, we sturen je terug naar waar je wél moet zijn.
           </p>
 
           <div className="nf-ctas">

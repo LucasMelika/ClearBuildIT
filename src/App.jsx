@@ -2,12 +2,14 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { organizationSchema, servicesSchema, websiteSchema } from './utils/seoSchemas.js';
+import { trackPageview } from './utils/analytics.js';
 
 // Scroll to top on route change
 function ScrollToTop() {
   const { pathname } = useLocation();
   React.useEffect(() => {
     window.scrollTo(0, 0);
+    trackPageview(pathname);
   }, [pathname]);
   return null;
 }
@@ -15,6 +17,7 @@ import Navbar from './components/Navbar.jsx';
 import Home from './Home';
 import Footer from './components/Footer.jsx';
 import CookieBanner from './components/CookieBanner.jsx';
+import OfferteFab from './components/OfferteFab.jsx';
 import Privacybeleid from './pages/Privacybeleid.jsx';
 import AlgemeneVoorwaarden from './pages/AlgemeneVoorwaarden.jsx';
 import CookieBeleid from './pages/CookieBeleid.jsx';
@@ -56,6 +59,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      <OfferteFab />
       <CookieBanner />
     </>
   );

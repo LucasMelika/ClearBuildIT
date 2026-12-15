@@ -192,7 +192,7 @@ export default function LegalLayout({ title, accentWord, docLabel, docNumber, se
             position: relative;
           }
           .tc-sec-body ul li::before {
-            content: "—"; position: absolute; left: 0; top: 10px;
+            content: "·"; position: absolute; left: 0; top: 10px;
             color: var(--accent); font-weight: 600;
           }
           .tc-sec-body .cl {
