@@ -15,7 +15,7 @@ function Photo({ alt, quote }) {
   return (
     <figure style={{ margin: 0, position: 'relative', maxWidth: 460, justifySelf: 'end' }}>
       <img src={lucasPhoto} alt={alt} width="480" height="640" style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', objectPosition: 'center 20%', borderRadius: 28, background: 'var(--cb-ink)', boxShadow: '0 40px 80px -40px rgba(26,24,21,0.55)' }} />
-      <figcaption style={{ position: 'absolute', left: 16, bottom: 20, maxWidth: 'min(300px, calc(100% - 32px))', padding: '16px 20px', borderRadius: 18, background: 'var(--cb-paper)', border: '1px solid rgba(26,24,21,0.1)', boxShadow: '0 24px 48px -28px rgba(26,24,21,0.5)', fontFamily: 'Fraunces, serif', fontStyle: 'italic', fontWeight: 300, fontSize: 19, lineHeight: 1.3 }}>
+      <figcaption style={{ position: 'absolute', left: 16, bottom: 20, maxWidth: 'min(300px, calc(100% - 32px))', padding: '16px 20px', borderRadius: 18, background: 'var(--cb-paper)', border: '1px solid rgba(26,24,21,0.1)', boxShadow: '0 24px 48px -28px rgba(26,24,21,0.5)', fontFamily: 'Fraunces, serif', fontStyle: 'italic', fontWeight: 400, fontSize: 20, lineHeight: 1.4, letterSpacing: 0, fontVariationSettings: '"opsz" 24, "SOFT" 0', color: 'var(--cb-ink)' }}>
         “{quote}”
       </figcaption>
     </figure>

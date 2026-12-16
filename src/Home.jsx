@@ -221,7 +221,7 @@ export default function Home() {
         .cb-about-pic { position: relative; margin: 0; max-width: 440px; }
         .cb-about-pic img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 28px; background: var(--ink); box-shadow: 0 40px 80px -40px rgba(26,24,21,0.55); }
         .cb-about-pic figcaption { position: absolute; left: 16px; right: 16px; bottom: 18px; padding: 16px 20px; border-radius: 18px; background: var(--paper); border: 1px solid var(--rule);
-          font-style: italic; font-weight: 300; font-size: 19px; line-height: 1.3; box-shadow: 0 24px 48px -28px rgba(26,24,21,0.5); }
+          font-style: italic; font-weight: 400; font-size: 20px; line-height: 1.4; letter-spacing: 0; font-variation-settings: "opsz" 24, "SOFT" 0; color: var(--ink); box-shadow: 0 24px 48px -28px rgba(26,24,21,0.5); }
         /* ─────────────────────────── 03 diensten ─────────────────────────── */
         .cb-serv { border-top: 1px solid var(--rule); }
         .cb-serv-row {
