@@ -80,8 +80,11 @@ export function BlockStyles() {
       /* hero */
       .bk-hero { padding: 140px 0 72px; position: relative; overflow: hidden; }
       .bk-hero::after { content: ""; position: absolute; right: -240px; top: -160px; width: 760px; height: 760px; background: radial-gradient(circle, rgba(11,126,64,0.16), transparent 62%); filter: blur(30px); pointer-events: none; }
-      .bk-hero .bk-wrap { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr); gap: 56px; align-items: center; position: relative; z-index: 1; }
-      @media (max-width: 960px) { .bk-hero { padding: 120px 0 56px; } .bk-hero .bk-wrap { grid-template-columns: minmax(0, 1fr); } }
+      .bk-hero .bk-wrap { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr); grid-template-areas: "top visual" "bottom visual"; column-gap: 56px; align-items: end; position: relative; z-index: 1; }
+      .bk-hero-top { grid-area: top; }
+      .bk-hero-bottom { grid-area: bottom; align-self: start; }
+      .bk-hero-visual { grid-area: visual; align-self: center; }
+      @media (max-width: 960px) { .bk-hero { padding: 120px 0 56px; } .bk-hero .bk-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "visual" "bottom"; } .bk-hero-visual { margin: 28px 0 8px; } }
       .bk-crumbs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 22px; padding: 0; font-size: 13px; color: var(--muted); }
       .bk-crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .5; }
       .bk-crumbs a { color: inherit; text-decoration: none; }
@@ -208,6 +211,44 @@ export function BlockStyles() {
       .bk-cta .bk-lede { color: rgba(246,242,232,0.72); }
       .bk-cta .bk-title em { color: var(--cb-green-soft); }
 
+      /* telefoon: minder witruimte, kortere blokken, visuals schermbreed */
+      @media (max-width: 760px) {
+        .bk-hero { padding: 96px 0 40px; }
+        .bk-h1 { font-size: 38px; }
+        .bk-hero .bk-lede { font-size: 17px; margin-top: 4px; }
+        .bk-hero-visual {
+          margin: 24px -20px 8px; padding: 22px 14px 26px;
+          background: linear-gradient(180deg, color-mix(in oklab, var(--cb-green) 10%, transparent), color-mix(in oklab, var(--cb-green) 20%, transparent));
+          border-top: 1px solid color-mix(in oklab, var(--cb-green) 22%, transparent);
+          border-bottom: 1px solid color-mix(in oklab, var(--cb-green) 22%, transparent);
+        }
+        .bk-actions { margin-top: 22px; }
+        .bk-btn { padding: 14px 20px; }
+        .bk-facts { margin-top: 24px; gap: 10px; }
+        .bk-sec { padding: 56px 0; }
+        .bk-sec + .bk-sec { padding-top: 8px; }
+        .bk-head { margin-bottom: 28px; }
+        .bk-title { font-size: 32px; }
+        .bk-lede { font-size: 16px; margin-top: 12px; }
+        .bk-feat { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 16px; }
+        .bk-feat li { padding: 22px 0; }
+        .bk-feat-ic { width: 38px; height: 38px; margin-bottom: 12px; }
+        .bk-feat h3 { font-size: 16px; }
+        .bk-feat p { display: none; }
+        .bk-feat li { padding: 20px 0; }
+        .bk-dark { padding: 32px 22px; }
+        .bk-dark-cols { margin-top: 28px; gap: 22px; }
+        .bk-dark-cols p { font-size: 14px; }
+        .bk-steps { gap: 20px; }
+        .bk-steps p { font-size: 14px; }
+        .bk-split p.bk-body { font-size: 16px; }
+        .bk-statement p { font-size: 16px; }
+        .bk-related { display: none; }
+        .bk-sec nav[aria-label] > p.bk-lede { display: none; }
+        .bk-cta { padding: 32px 22px; }
+        .bk-faq summary { font-size: 17px; padding: 18px 0; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html[data-js] .rv, html[data-js] .rv .rv-item, html[data-js] .rv .bk-bar-fill, html[data-js] .rv .bk-steps::after { opacity: 1 !important; transform: none !important; transition: none !important; }
         .bk-btn-primary:hover, .bk-related a:hover { transform: none; }
@@ -220,7 +261,7 @@ export function BlockHero({ crumbs, badge, title, titleEm, lede, primary, second
   return (
     <section className="bk-hero">
       <div className="bk-wrap">
-        <div>
+        <div className="bk-hero-top">
           {crumbs && (
             <nav aria-label="Breadcrumb">
               <ol className="bk-crumbs">
@@ -230,6 +271,9 @@ export function BlockHero({ crumbs, badge, title, titleEm, lede, primary, second
           )}
           {badge && <div className="bk-badge">{badge}</div>}
           <h1 className="bk-h1">{title}{titleEm && <em>{titleEm}</em>}</h1>
+        </div>
+        {visual && <div className="bk-hero-visual">{visual}</div>}
+        <div className="bk-hero-bottom">
           {lede && <p className="bk-lede">{lede}</p>}
           <div className="bk-actions">
             {primary && <CtaLink to={primary.to}>{primary.label}</CtaLink>}
@@ -239,7 +283,6 @@ export function BlockHero({ crumbs, badge, title, titleEm, lede, primary, second
             <ul className="bk-facts">{facts.map((f) => <li key={f.label}><Icon name={f.icon} />{f.label}</li>)}</ul>
           )}
         </div>
-        {visual && <div>{visual}</div>}
       </div>
     </section>
   );

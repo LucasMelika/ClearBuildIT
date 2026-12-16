@@ -47,6 +47,7 @@ export const translations = {
       titleLine2: 'die je vak verdient.',
       intro:
         'ClearBuildIT ontwerpt en bouwt maatwerk websites voor bedrijven. Snel, goed vindbaar in Google en volledig afgestemd op jouw merk, zonder templates. Je krijgt een vaste prijs per fase en binnen 24 uur antwoord op je aanvraag.',
+      introShort: 'Maatwerk websites die snel zijn, goed vindbaar en echt bij je merk passen.',
       ctaPrimary: 'Vraag vrijblijvend een offerte aan',
       orLabel: 'Of direct:',
       ctaWhatsapp: 'WhatsApp',
@@ -359,6 +360,7 @@ export const translations = {
       titleLine2: 'your craft deserves.',
       intro:
         'ClearBuildIT designs and builds custom websites for businesses. Fast, easy to find on Google and fully tailored to your brand, without templates. You get a fixed price per phase and a reply to your request within 24 hours.',
+      introShort: 'Custom websites that are fast, easy to find and truly fit your brand.',
       ctaPrimary: 'Request a free, no-obligation quote',
       orLabel: 'Or directly:',
       ctaWhatsapp: 'WhatsApp',

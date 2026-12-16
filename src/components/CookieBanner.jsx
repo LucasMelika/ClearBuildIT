@@ -123,8 +123,13 @@ export default function CookieBanner() {
         .cb-ck-btn--link:hover { color: var(--ink); }
         @media (max-width: 560px) {
           .cb-ck-actions { display: grid; grid-template-columns: 1fr 1fr; }
-          .cb-ck-btn--primary { grid-column: 1 / -1; margin-left: 0; }
-          .cb-ck-btn { text-align: center; }
+          .cb-ck-actions { grid-template-columns: auto auto minmax(0, 1fr); gap: 6px; margin-top: 14px; }
+          .cb-ck-btn--primary { margin-left: 0; }
+          .cb-ck-btn { text-align: center; padding: 11px 12px; font-size: 10px; letter-spacing: 0.06em; }
+          .cb-ck-btn--link { padding: 11px 4px; }
+          .cb-ck-eyebrow:not(:has(button)) { display: none; }
+          .cb-ck-title { font-size: 21px; margin-bottom: 6px; }
+          .cb-ck-desc { font-size: 13px; line-height: 1.5; }
         }
 
         .cb-ck-list { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--rule); }

@@ -124,8 +124,13 @@ export default function Home() {
         }
         .cb-hero-grid {
           display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.24fr);
-          gap: 48px; align-items: center;
+          grid-template-areas: "top visual" "bottom visual";
+          column-gap: 48px; align-items: end;
         }
+        .cb-hero-top { grid-area: top; }
+        .cb-hero-bottom { grid-area: bottom; align-self: start; }
+        .cb-hero-grid > .cb-hero-visual { grid-area: visual; align-self: center; }
+        .cb-only-mobile { display: none; }
         @media (max-width: 960px) { .cb-hero-grid { grid-template-columns: 1fr; gap: 48px; } }
 
         .cb-eyebrow {
@@ -366,6 +371,59 @@ export default function Home() {
         .cb-proc-foot-text { color: var(--muted); line-height: 1.8; }
         .cb-more-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
+        /* ─────────── telefoon: kop, visual, korte tekst; details op de vervolgpagina's ─────────── */
+        @media (max-width: 760px) {
+          .cb-hero { padding-top: 40px; }
+          .cb-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "visual" "bottom"; row-gap: 0; }
+          .cb-eyebrow { margin-bottom: 18px; }
+          .cb-h1 { font-size: 40px; }
+          .cb-hero-grid > .cb-hero-visual { margin: 24px -22px 0; padding-top: 0; }
+          .cb-only-desktop { display: none; }
+          .cb-only-mobile { display: inline; }
+          .cb-hero-intro { margin-top: 24px; font-size: 17px; }
+          .cb-hero-ctas { margin-top: 24px; }
+          .cb-hero-direct .or { display: none; }
+          .cb-hero-ctas .cb-btn-primary { font-size: 11px; letter-spacing: 0.05em; padding: 18px 20px; white-space: nowrap; }
+          .cb-promises { margin-top: 36px; }
+          .cb-promise { padding: 18px 12px 18px 0; }
+          .cb-promise .k { font-size: 21px; }
+          .cb-promise .v { display: none; }
+
+          .cb-sec-wrap { padding: 64px 22px; }
+          .cb-sec-head { margin-bottom: 28px; }
+          .cb-sec-title { font-size: 36px; }
+          .cb-sec-lede { font-size: 16px; margin-top: 14px; }
+
+          .cb-serv-row { grid-template-columns: minmax(0, 1fr) auto; padding: 22px 0; align-items: center; }
+          .cb-serv-row .desc { display: none; }
+          .cb-serv-row .arr { justify-self: end; }
+          .cb-serv-title { font-size: 24px; }
+
+          .cb-about-compact { gap: 28px; }
+          .cb-about-pic { max-width: none; }
+          .cb-about-copy p:first-child { display: none; }
+
+          .cb-proc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .cb-proc-step { padding: 22px 12px 22px 0; border-bottom: 1px solid var(--rule); }
+          .cb-proc-step:last-child { border-bottom: 1px solid var(--rule); }
+          .cb-proc-num { font-size: 40px; margin-bottom: 10px; }
+          .cb-proc-title { font-size: 17px; margin: 0; }
+          .cb-proc-desc, .cb-proc-foot-text { display: none; }
+          .cb-proc-foot { margin-top: 28px; padding-top: 0; border-top: 0; }
+
+          .cb-offerte-form, .cb-next, .cb-offerte-meta, .cb-channels-label { display: none; }
+          .cb-channel-card .d { display: none !important; }
+          #diensten .cb-sec-lede, #proces .cb-sec-lede { display: none; }
+
+          /* de animatie op een eigen vlak, zodat hij loskomt van de achtergrond */
+          .cb-hero-grid > .cb-hero-visual {
+            padding: 22px 14px 26px;
+            background: linear-gradient(180deg, color-mix(in oklab, var(--cb-green) 10%, transparent), color-mix(in oklab, var(--cb-green) 20%, transparent));
+            border-top: 1px solid color-mix(in oklab, var(--cb-green) 22%, transparent);
+            border-bottom: 1px solid color-mix(in oklab, var(--cb-green) 22%, transparent);
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .cb-rise { animation: none; }
           .cb-eyebrow .dot, .cb-avail .dot { animation: none; }
@@ -377,7 +435,7 @@ export default function Home() {
       <section id="hero" className="cb-hero cb-grain">
         <div className="cb-wrap">
           <div className="cb-hero-grid">
-            <div>
+            <div className="cb-hero-top">
               <div className="cb-eyebrow cb-mono cb-rise">
                 <span className="dot" /><span>{T.hero.eyebrow}</span><span className="rule" />
               </div>
@@ -385,7 +443,17 @@ export default function Home() {
                 {T.hero.titleLine1}<br />
                 <em>{T.hero.titleLine2}</em>
               </h1>
-              <p className="cb-hero-intro cb-rise cb-rise-3">{T.hero.intro}</p>
+            </div>
+
+            <div className="cb-hero-visual cb-rise cb-rise-3">
+              <DesignAnimation />
+            </div>
+
+            <div className="cb-hero-bottom">
+              <p className="cb-hero-intro cb-rise cb-rise-3">
+                <span className="cb-only-desktop">{T.hero.intro}</span>
+                <span className="cb-only-mobile">{T.hero.introShort}</span>
+              </p>
 
               <div className="cb-hero-ctas cb-rise cb-rise-4">
                 <div>
@@ -403,10 +471,6 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-            </div>
-
-            <div className="cb-hero-visual cb-rise cb-rise-3">
-              <DesignAnimation />
             </div>
           </div>
 
