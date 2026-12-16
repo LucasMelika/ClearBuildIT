@@ -216,12 +216,7 @@ export function BlockStyles() {
         .bk-hero { padding: 96px 0 40px; }
         .bk-h1 { font-size: 38px; }
         .bk-hero .bk-lede { font-size: 17px; margin-top: 4px; }
-        .bk-hero-visual {
-          margin: 24px -20px 8px; padding: 22px 14px 26px;
-          background: linear-gradient(180deg, color-mix(in oklab, var(--cb-green) 10%, transparent), color-mix(in oklab, var(--cb-green) 20%, transparent));
-          border-top: 1px solid color-mix(in oklab, var(--cb-green) 22%, transparent);
-          border-bottom: 1px solid color-mix(in oklab, var(--cb-green) 22%, transparent);
-        }
+        .bk-hero-visual { margin: 24px -8px 8px; }
         .bk-actions { margin-top: 22px; }
         .bk-btn { padding: 14px 20px; }
         .bk-facts { margin-top: 24px; gap: 10px; }

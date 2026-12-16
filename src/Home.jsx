@@ -427,13 +427,7 @@ export default function Home() {
           .cb-channel-card .d { display: none !important; }
           #diensten .cb-sec-lede, #proces .cb-sec-lede { display: none; }
 
-          /* de animatie op een eigen vlak, zodat hij loskomt van de achtergrond */
-          .cb-hero-grid > .cb-hero-visual {
-            padding: 22px 14px 26px;
-            background: linear-gradient(180deg, color-mix(in oklab, var(--cb-green) 10%, transparent), color-mix(in oklab, var(--cb-green) 20%, transparent));
-            border-top: 1px solid color-mix(in oklab, var(--cb-green) 22%, transparent);
-            border-bottom: 1px solid color-mix(in oklab, var(--cb-green) 22%, transparent);
-          }
+          .cb-hero-grid > .cb-hero-visual { padding: 0 12px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
