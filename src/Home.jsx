@@ -5,6 +5,9 @@ import ContactForm, { WhatsAppIcon, MailIcon } from './components/ContactForm';
 import FAQSection from './components/FAQSection';
 import ClientSlider from './components/ClientSlider';
 import DesignAnimation from './components/DesignAnimation';
+import { ShieldCheckIcon, ClockIcon, CurrencyEuroIcon, UserIcon } from '@heroicons/react/24/outline';
+
+const PROMISE_ICONS = [ShieldCheckIcon, ClockIcon, CurrencyEuroIcon, UserIcon];
 import lucasPhoto from './assets/lucas.png';
 import { useI18n, CONTACT, whatsappLink, mailLink } from './i18n.jsx';
 
@@ -202,6 +205,12 @@ export default function Home() {
           font-size: 30px; letter-spacing: -0.025em; line-height: 1;
           color: var(--ink);
         }
+        .cb-promise .ic {
+          display: inline-flex; align-items: center; justify-content: center;
+          width: 40px; height: 40px; border-radius: 12px; margin-bottom: 16px;
+          background: color-mix(in oklab, var(--cb-green) 12%, transparent); color: var(--cb-green);
+        }
+        .cb-promise .ic svg { width: 22px; height: 22px; }
         .cb-promise .v { margin-top: 10px; font-size: 14px; color: rgba(26,24,21,0.68); line-height: 1.5; max-width: 22ch; }
 
         @keyframes cb-rise {
@@ -385,8 +394,11 @@ export default function Home() {
           .cb-hero-direct .or { display: none; }
           .cb-hero-ctas .cb-btn-primary { font-size: 11px; letter-spacing: 0.05em; padding: 18px 20px; white-space: nowrap; }
           .cb-promises { margin-top: 36px; }
-          .cb-promise { padding: 18px 12px 18px 0; }
-          .cb-promise .k { font-size: 21px; }
+          .cb-promise { padding: 16px 10px 16px 0; display: flex; align-items: center; gap: 12px; }
+          .cb-promise + .cb-promise::before { top: 14px; bottom: 14px; }
+          .cb-promise .ic { width: 36px; height: 36px; border-radius: 10px; margin: 0; flex: none; }
+          .cb-promise .ic svg { width: 20px; height: 20px; }
+          .cb-promise .k { font-size: 20px; }
           .cb-promise .v { display: none; }
 
           .cb-sec-wrap { padding: 64px 22px; }
@@ -475,12 +487,16 @@ export default function Home() {
           </div>
 
           <div className="cb-promises cb-rise cb-rise-5">
-            {T.hero.promises.map((p) => (
+            {T.hero.promises.map((p, i) => {
+              const PIcon = PROMISE_ICONS[i];
+              return (
               <div className="cb-promise" key={p.k}>
+                {PIcon && <span className="ic"><PIcon aria-hidden="true" /></span>}
                 <div className="k">{p.k}</div>
                 <div className="v">{p.v}</div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
