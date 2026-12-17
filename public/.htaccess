@@ -8,9 +8,9 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Alles naar https
-  RewriteCond %{HTTPS} !=on
-  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # Tijdelijk uit: het SSL-certificaat ontbreekt bij Strato. Terugzetten zodra https werkt.
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   # Slash aan het eind weg (behalve de homepage): /werk/ -> /werk
   RewriteCond %{REQUEST_URI} !^/$
